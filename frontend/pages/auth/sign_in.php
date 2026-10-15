@@ -21,7 +21,7 @@
             <div class="login-card">
                 <h2>Sign In</h2>
                 <p class="subtitle">Masuk kembali ke akun KasKelas Anda</p>
-                <form action="">
+                <form action="../../../backend/auth/sign_in_controller.php" method="post">
                     <div class="input-group">
                         <label for="username">Username:</label>
                         <input type="text" name="username" placeholder="Enter username" required>
