@@ -35,7 +35,7 @@ $classes = [
             <div class="login-card">
                 <h2>Sign Up</h2>
                 <p class="subtitle">Buat akun KasKelas Anda</p>
-                <form action="../../../backend/auth/sign_up_controller.php" method="post">
+                <form action="/kas-kelas/backend/auth/sign_up_controller.php" method="post">
                     <div class="input-group">
                         <label for="username">Nama:</label>
                         <input type="text" name="username" placeholder="Enter Nama" required>
@@ -52,6 +52,10 @@ $classes = [
                                 <option value="<?php echo $class ?>"><?php echo $class ?></option>
                             <?php endforeach; ?>
                         </datalist>
+                    </div>
+                    <div class="input-group">
+                        <label for="school">Sekolah:</label>
+                        <input type="text" name="school" placeholder="Enter Nama Sekolah">
                     </div>
                     <div class="input-group">
                         <label for="password">Password:</label>

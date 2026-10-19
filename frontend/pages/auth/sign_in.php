@@ -21,22 +21,22 @@
             <div class="login-card">
                 <h2>Sign In</h2>
                 <p class="subtitle">Masuk kembali ke akun KasKelas Anda</p>
-                <form action="../../../backend/auth/sign_in_controller.php" method="post">
+                <form action="/kas-kelas/backend/auth/sign_in_controller.php" method="post">
                     <div class="input-group">
-                        <label for="username">Username:</label>
-                        <input type="text" name="username" placeholder="Enter username" required>
+                        <label for="name">Name:</label>
+                        <input type="text" name="name" placeholder="Enter Name" required>
                     </div>
                     <div class="input-group">
                         <label for="email">Email:</label>
-                        <input type="email" name="email" placeholder="Enter email" required>
+                        <input type="email" name="email" placeholder="Enter Email" required>
                     </div>
                     <div class="input-group">
                         <label for="password">Password:</label>
-                        <input type="password" name="password" placeholder="Enter password" required>
+                        <input type="password" name="password" placeholder="Enter Password" required>
                     </div>
                     <div class="form-options">
                         <label><input type="checkbox">Ingat Saya</label>
-                        <a href="#" class="forgot-pass">Lupa Sandi?</a>
+                        <a href="forgot.php" class="forgot-pass">Lupa Sandi?</a>
                     </div>
                     <button type="submit" class="btn-login">Masuk</button>
                 </form>

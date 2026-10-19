@@ -1,11 +1,11 @@
 <?php
 include_once __DIR__ . '/../connection.php';
 
-$username = $_POST['username'];
+$username = $_POST['name'];
 $email = $_POST['email'];
 $password = $_POST['password'];
 
-$users = mysqli_query($connection, "select * from users where username = '$username' and email = '$email'");
+$users = mysqli_query($connection, "select password, role from users where name = '$username' and email = '$email'");
 
 if ($user = mysqli_fetch_array($users)) {
     if ($password === $user['password']) {
@@ -15,6 +15,7 @@ if ($user = mysqli_fetch_array($users)) {
                 exit();
             case 'bendahara':
                 header("Location: /kas-kelas/frontend/pages/bendahara/dashboard.php");
+                exit();
         }
     } else {
         echo "Password Salah";
