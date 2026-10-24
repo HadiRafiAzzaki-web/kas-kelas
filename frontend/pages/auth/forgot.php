@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forgot Password</title>
-    <link rel="stylesheet" href="../../styles/forgot.css">
+    <link rel="stylesheet" href="styles/forgot.css">
 </head>
 
 <body>
@@ -20,6 +20,7 @@
                     </div>
                     <button type="submit" class="btn-confirm">Confirm</button>
                 </form>
+                <p class="remember-pass">Ingat password? <a href="sign_in.php">Sign In</a></p>
             </div>
         </section>
     </main>

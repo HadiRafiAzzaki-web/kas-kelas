@@ -19,7 +19,7 @@ $classes = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up</title>
-    <link rel="stylesheet" href="../../styles/sign_in.css">
+    <link rel="stylesheet" href="styles/sign_in.css">
 </head>
 
 <body>
@@ -37,8 +37,8 @@ $classes = [
                 <p class="subtitle">Buat akun KasKelas Anda</p>
                 <form action="/kas-kelas/backend/auth/sign_up_controller.php" method="post">
                     <div class="input-group">
-                        <label for="username">Nama:</label>
-                        <input type="text" name="username" placeholder="Enter Nama" required>
+                        <label for="name">Nama:</label>
+                        <input type="text" name="name" placeholder="Enter Nama" required>
                     </div>
                     <div class="input-group">
                         <label for="email">Email:</label>
@@ -52,10 +52,6 @@ $classes = [
                                 <option value="<?php echo $class ?>"><?php echo $class ?></option>
                             <?php endforeach; ?>
                         </datalist>
-                    </div>
-                    <div class="input-group">
-                        <label for="school">Sekolah:</label>
-                        <input type="text" name="school" placeholder="Enter Nama Sekolah">
                     </div>
                     <div class="input-group">
                         <label for="password">Password:</label>
