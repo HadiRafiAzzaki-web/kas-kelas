@@ -29,7 +29,7 @@
 }
 
 .profile-name {
-    min-width: 150px;
+    min-width: 50px;
     text-align: center;
     background-color: white;
     padding: 12px;
@@ -38,7 +38,7 @@
 }
 
 .profile-role {
-    min-width: 150px;
+    min-width: 50px;
     text-align: center;
     background-color: white;
     padding: 12px;

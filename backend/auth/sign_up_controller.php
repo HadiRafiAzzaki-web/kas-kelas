@@ -6,5 +6,10 @@ $email = $_POST['email'];
 $class = $_POST['class_name'];
 $password = $_POST['password'];
 
-mysqli_query($connection, "insert into users(name, email, class_name, password, role) values('$username', '$email', '$class', '$password', 'siswa');");
-header("Location: /kas-kelas/frontend/pages/auth/sign_in.php");
+$query = mysqli_query($connection, "insert into users(name, email, class_name, password, role) values('$username', '$email', '$class', '$password', 'siswa');");
+if ($query) {
+    header("Location: /kas-kelas/frontend/pages/auth/sign_in.php");
+    exit();
+} else {
+    echo "Gagal Membuat Akun";
+}

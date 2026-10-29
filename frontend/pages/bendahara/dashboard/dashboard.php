@@ -1,10 +1,24 @@
 <?php
 include_once __DIR__ . '/../../../../backend/connection.php';
-session_start();
+require __DIR__ . '/../../../../backend/auth.php';
 
 $idUser = $_SESSION['id'];
 $query = mysqli_query($connection, "select * from users where id = '$idUser'");
 $data = mysqli_fetch_assoc($query);
+
+
+$class = $data['class_name'];
+
+$queryStudents = mysqli_query($connection, "Select * from users where class_name = '$class'");
+$countStudents = mysqli_num_rows($queryStudents);
+
+$queryKas = mysqli_query($connection, "select * from kas");
+
+$kasSaatIni = 0;
+$pemasukan = 0;
+$pengeluaran = 0;
+
+
 ?>
 
 <!DOCTYPE html>
@@ -84,7 +98,7 @@ $data = mysqli_fetch_assoc($query);
                 </div>
                 <div class="card">
                     <h3>JUMLAH SISWA</h3>
-                    <p>27</p>
+                    <p><?php echo $countStudents ?></p>
                 </div>
             </div>
             <table border="1">
@@ -94,120 +108,20 @@ $data = mysqli_fetch_assoc($query);
                     <th>JENIS</th>
                     <th>NOMINAL</th>
                 </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
-                <tr>
-                    <td>14/08/2026</td>
-                    <td>Kas Minggu ke-1</td>
-                    <td>Pemasukan</td>
-                    <td>Rp. 30.000</td>
-                </tr>
+                <?php
+                $no = 1;
+
+                while ($kas = mysqli_fetch_assoc($queryKas)) {
+                ?>
+                    <tr>
+                        <td><?php echo $kas['date'] ?></td>
+                        <td><?php echo $kas['keterangan'] ?></td>
+                        <td><?php echo $kas['category'] ?></td>
+                        <td>Rp. <?php echo $kas['nominal'] ?></td>
+                    </tr>
+                <?php
+                }
+                ?>
             </table>
         </section>
     </main>
