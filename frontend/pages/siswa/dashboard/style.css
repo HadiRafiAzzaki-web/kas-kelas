@@ -1,0 +1,346 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #e3f2fd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Bingkai utama aplikasi kas kelas */
+.wadah-utama {
+    width: 1000px;
+    height: 560px;
+    background: linear-gradient(135deg, #1e88e5, #1565c0);
+    border-radius: 20px;
+    display: flex;
+    padding: 20px;
+    color: white;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.judul-aplikasi {
+    position: absolute;
+    top: 25px;
+    left: 45px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+/* --- SIDEBAR KIRI --- */
+.sidebar {
+    width: 25%;
+    background-color: #90caf9;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.foto-profil {
+    width: 110px;
+    height: 110px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    border: 3px solid #64b5f6;
+}
+
+.info-box {
+    background-color: #ffffff;
+    color: #1565c0;
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.status-tanggungan {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    font-size: 12px;
+    padding: 10px;
+    border-radius: 15px;
+    width: 100%;
+    margin-top: auto;
+    margin-bottom: 12px;
+    text-align: center;
+    font-weight: 700;
+    border: 1px solid #a5d6a7;
+}
+
+.tombol-logout {
+    background-color: #ffffff;
+    color: #d32f2f;
+    width: 100%;
+    padding: 10px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* --- KONTEN SEBELAH KANAN --- */
+.konten-kanan {
+    width: 75%;
+    padding-left: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigasi Menu Tab Atas */
+.menu-atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.navigasi {
+    background-color: #ffffff;
+    padding: 6px;
+    border-radius: 30px;
+    display: flex;
+    gap: 5px;
+}
+
+.navigasi a {
+    color: #555555;
+    text-decoration: none;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 25px;
+}
+
+.navigasi a.aktif {
+    background-color: #1e88e5;
+    color: #ffffff;
+}
+
+.ikon-kanan {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lingkaran-ikon {
+    background-color: #ffffff;
+    color: #1565c0;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+}
+
+.foto-mini {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: #bbdefb;
+    border: 2px solid #ffffff;
+}
+
+/* Pengatur sembunyi/tampil halaman slide */
+.slide-konten {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+}
+
+.slide-konten.aktif {
+    display: flex;
+}
+
+/* Kotak Informasi Saldo */
+.baris-kartu {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.kartu {
+    flex: 1;
+    background-color: #0d47a1;
+    border-radius: 16px;
+    padding: 12px;
+}
+
+.kartu .label-kartu {
+    font-size: 11px;
+    font-weight: 700;
+    color: #bbdefb;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.kartu .nilai-kartu {
+    background-color: #ffffff;
+    color: #333333;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 800;
+    display: block;
+    text-align: center;
+}
+
+.kartu .nilai-kartu.lunas {
+    color: #2e7d32;
+}
+
+/* Kotak Tabel Biru Tua */
+.area-tabel {
+    background-color: #0d47a1;
+    border-radius: 16px;
+    padding: 15px;
+    height: 300px; /* Dikunci tingginya agar pemicu scroll aktif */
+    display: flex;
+    flex-direction: column;
+}
+
+.header-tabel-custom {
+    display: flex;
+    justify-content: space-around;
+    font-weight: 700;
+    font-size: 13px;
+    padding-bottom: 10px;
+    color: #bbdefb;
+    border-bottom: 2px solid #1565c0;
+    text-align: center;
+}
+
+.header-tabel-custom span {
+    flex: 1;
+}
+
+/* 🟢 AREA KHUSUS UNTUK SCROLL DATA TABEL KEBABAWAH */
+.isi-tabel-scroll {
+    overflow-y: auto; /* Memunculkan batang gulir jika data penuh */
+    flex-grow: 1;
+    margin-top: 5px;
+    padding-right: 5px;
+}
+
+/* Mengubah bentuk batang scroll agar tipis dan keren */
+.isi-tabel-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.isi-tabel-scroll::-webkit-scrollbar-thumb {
+    background: #64b5f6;
+    border-radius: 10px;
+}
+.isi-tabel-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.baris-data {
+    display: flex;
+    justify-content: space-around;
+    background-color: #ffffff;
+    color: #333333;
+    margin-top: 6px;
+    padding: 10px 0;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.baris-data span {
+    flex: 1;
+}
+
+/* Filter */
+.filter-box {
+    margin-bottom: 15px;
+}
+.filter-box select, .filter-laporan select {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1565c0;
+}
+
+.filter-laporan {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Komponen Grafik */
+.area-grafik {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 10px;
+    color: #333333;
+    height: 190px;
+    position: relative;
+}
+.label-y {
+    position: absolute;
+    left: 15px;
+    font-size: 11px;
+    color: #777777;
+    font-weight: 700;
+}
+.dummy-grafik-line {
+    width: 90%;
+    height: 75%;
+    margin-left: 55px;
+    border-left: 2px solid #ccc;
+    border-bottom: 2px solid #ccc;
+    position: relative;
+}
+.dummy-garis-tren {
+    position: absolute;
+    width: 95%;
+    height: 2px;
+    background: linear-gradient(90deg, #1e88e5, #4caf50);
+    top: 30%;
+    left: 2%;
+}
+.titik-grafik {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #d32f2f;
+    border-radius: 50%;
+}
+.labels-x {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 60px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: #555555;
+    font-weight: 700;
+    padding-right: 10px;
+}
