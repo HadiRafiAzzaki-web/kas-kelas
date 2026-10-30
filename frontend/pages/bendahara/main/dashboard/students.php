@@ -1,6 +1,6 @@
 <?php
-include_once __DIR__ . '/../../../../backend/connection.php';
-require __DIR__ . '/../../../../backend/auth.php';
+include_once __DIR__ . '/../../../../../backend/connection.php';
+require __DIR__ . '/../../../../../backend/auth.php';
 
 $idUser = $_SESSION['id'];
 $query = mysqli_query($connection, "select * from users where id = '$idUser'");
@@ -18,9 +18,9 @@ $queryStudents = mysqli_query($connection, "select * from users where role = 'si
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Students</title>
-    <link rel="stylesheet" href="../styles/students.css">
-    <link rel="stylesheet" href="../styles/header.css">
-    <link rel="stylesheet" href="../styles/sidebar.css">
+    <link rel="stylesheet" href="../../styles/students.css">
+    <link rel="stylesheet" href="../../styles/header.css">
+    <link rel="stylesheet" href="../../styles/sidebar.css">
 </head>
 
 <body>
@@ -33,7 +33,7 @@ $queryStudents = mysqli_query($connection, "select * from users where role = 'si
                 <?php
                 } else {
                 ?>
-                    <img src="../assets/logos/person.svg" alt="Photo Profile" class="profile-img">
+                    <img src="../../assets/logos/person.svg" alt="Photo Profile" class="profile-img">
                 <?php
                 }
                 ?>
@@ -44,20 +44,20 @@ $queryStudents = mysqli_query($connection, "select * from users where role = 'si
                     <p><?php echo $data['role']; ?></p>
                 </div>
             </div>
-            <a href="../../../../backend/auth/logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?');" class="logout">Logout</a>
+            <a href="/kas-kelas/backend/auth/logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?');" class="logout">Logout</a>
         </section>
         <section class="dashboard">
             <header>
                 <nav>
                     <a href="dashboard.php">Dashboard</a>
                     <a href="students.php">Siswa</a>
-                    <a href="">Pemasukan</a>
-                    <a href="">Pengeluaran</a>
+                    <a href="income.php">Pemasukan</a>
+                    <a href="expenditure.php">Pengeluaran</a>
                     <a href="">Laporan</a>
                 </nav>
                 <div class="header-submenu">
                     <div class="setting">
-                        <img src="../assets/logos/setting.svg" alt="Setting" onclick="return confirm('Settings');">
+                        <img src="../../assets/logos/setting.svg" alt="Setting" onclick="return confirm('Settings');">
                     </div>
                     <div class="header-profile">
                         <?php if ($data['img_profile'] !== null) {
@@ -66,7 +66,7 @@ $queryStudents = mysqli_query($connection, "select * from users where role = 'si
                         <?php
                         } else {
                         ?>
-                            <img src="../assets/logos/person.svg" alt="Profile" onclick="return confirm('Profile');">
+                            <img src="../../assets/logos/person.svg" alt="Profile" onclick="return confirm('Profile');">
                         <?php
                         }
                         ?>
@@ -134,7 +134,7 @@ $queryStudents = mysqli_query($connection, "select * from users where role = 'si
             </table>
         </section>
     </main>
-    <script src="../scripts/filter.js"></script>
+    <script src="../../scripts/filterStudent.js"></script>
 </body>
 
 </html>

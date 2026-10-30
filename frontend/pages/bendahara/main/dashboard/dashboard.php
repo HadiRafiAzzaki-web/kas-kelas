@@ -1,6 +1,6 @@
 <?php
-include_once __DIR__ . '/../../../../backend/connection.php';
-require __DIR__ . '/../../../../backend/auth.php';
+include_once __DIR__ . '/../../../../../backend/connection.php';
+require __DIR__ . '/../../../../../backend/auth.php';
 
 $idUser = $_SESSION['id'];
 $query = mysqli_query($connection, "select * from users where id = '$idUser'");
@@ -13,12 +13,6 @@ $queryStudents = mysqli_query($connection, "Select * from users where class_name
 $countStudents = mysqli_num_rows($queryStudents);
 
 $queryKas = mysqli_query($connection, "select * from kas");
-
-$kasSaatIni = 0;
-$pemasukan = 0;
-$pengeluaran = 0;
-
-
 ?>
 
 <!DOCTYPE html>
@@ -28,9 +22,9 @@ $pengeluaran = 0;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Bendahara</title>
-    <link rel="stylesheet" href="../styles/sidebar.css">
-    <link rel="stylesheet" href="../styles/header.css">
-    <link rel="stylesheet" href="../styles/dashboard.css">
+    <link rel="stylesheet" href="../../styles/sidebar.css">
+    <link rel="stylesheet" href="../../styles/header.css">
+    <link rel="stylesheet" href="../../styles/dashboard.css">
 </head>
 
 <body>
@@ -43,7 +37,7 @@ $pengeluaran = 0;
                 <?php
                 } else {
                 ?>
-                    <img src="../assets/logos/person.svg" alt="Photo Profile" class="profile-img">
+                    <img src="../../assets/logos/person.svg" alt="Photo Profile" class="profile-img">
                 <?php
                 }
                 ?>
@@ -54,20 +48,20 @@ $pengeluaran = 0;
                     <p><?php echo $data['role']; ?></p>
                 </div>
             </div>
-            <a href="../../../../backend/auth/logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?');" class="logout">Logout</a>
+            <a href="/kas-kelas/backend/auth/logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?');" class="logout">Logout</a>
         </section>
         <section class="dashboard">
             <header>
                 <nav>
                     <a href="dashboard.php">Dashboard</a>
                     <a href="students.php">Siswa</a>
-                    <a href="">Pemasukan</a>
-                    <a href="">Pengeluaran</a>
+                    <a href="income.php">Pemasukan</a>
+                    <a href="expenditure.php">Pengeluaran</a>
                     <a href="">Laporan</a>
                 </nav>
                 <div class="header-submenu">
                     <div class="setting">
-                        <img src="../assets/logos/setting.svg" alt="Setting" onclick="return confirm('Settings');">
+                        <img src="../../assets/logos/setting.svg" alt="Setting" onclick="return confirm('Settings');">
                     </div>
                     <div class="header-profile">
                         <?php if ($data['img_profile'] !== null) {
@@ -76,7 +70,7 @@ $pengeluaran = 0;
                         <?php
                         } else {
                         ?>
-                            <img src="../assets/logos/person.svg" alt="Profile" onclick="return confirm('Profile');">
+                            <img src="../../assets/logos/person.svg" alt="Profile" onclick="return confirm('Profile');">
                         <?php
                         }
                         ?>
@@ -115,7 +109,7 @@ $pengeluaran = 0;
                 ?>
                     <tr>
                         <td><?php echo $kas['date'] ?></td>
-                        <td><?php echo $kas['keterangan'] ?></td>
+                        <td><?php echo $kas['description'] ?></td>
                         <td><?php echo $kas['category'] ?></td>
                         <td>Rp. <?php echo $kas['nominal'] ?></td>
                     </tr>

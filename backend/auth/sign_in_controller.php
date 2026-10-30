@@ -13,11 +13,11 @@ if ($user = mysqli_fetch_array($users)) {
         switch($user['role']) {
             case 'siswa':
                 $_SESSION['id'] = $user['id'];
-                header("Location: /kas-kelas/frontend/pages/siswa/dashboard/dashboard.php");
+                header("Location: /kas-kelas/frontend/pages/siswa/main/dashboard/dashboard.php");
                 exit();
             case 'bendahara':
                 $_SESSION['id'] = $user['id'];
-                header("Location: /kas-kelas/frontend/pages/bendahara/dashboard/dashboard.php");
+                header("Location: /kas-kelas/frontend/pages/bendahara/main/dashboard/dashboard.php");
                 exit();
         }
     } else {
