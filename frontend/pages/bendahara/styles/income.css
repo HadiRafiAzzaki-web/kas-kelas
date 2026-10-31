@@ -30,14 +30,13 @@ body {
     align-items: center;
 }
 
-.submenu a {
-    text-decoration: none;
-    display: inline-block;
+.open-modal {
     padding: 14px 8px;
     border-radius: 8px;
     background: white;
-    outline: none;
+    border: 1px solid #2563EB;
     color: #1F2937;
+    cursor: pointer;
 }
 
 .filter-kas {

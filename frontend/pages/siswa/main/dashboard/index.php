@@ -1,19 +1,19 @@
 <?php
-// 1. Hubungkan file koneksi ke database kas_kelas_db
-include 'koneksi.php';
+include __DIR__ . '/../../../../../backend/connection.php';
+require __DIR__ . '/../../../../../backend/auth.php';
 
-// 2. Ambil data identitas anggota (Davi Maulana)
-$ambil_user = mysqli_query($koneksi, "SELECT * FROM anggota WHERE id_anggota = 1");
-$user = mysqli_fetch_assoc($ambil_user);
+$idUser = $_SESSION['id'];
+$query = mysqli_query($connection, "SELECT * FROM users WHERE id = '$idUser'");
+$user = mysqli_fetch_assoc($query);
 
 // 3. Ambil data Kas Mingguan (Rp 5.000) untuk Halaman Kas Saya
-$ambil_kas_saya = mysqli_query($koneksi, "SELECT * FROM kas WHERE id_anggota = 1 AND jumlah = 5000 ORDER BY id_kas DESC");
+$ambil_kas_saya = mysqli_query($connection, "SELECT * FROM kas WHERE user_id = '$idUser' ORDER BY id DESC");
 
 // 4. Ambil data Kas Bulanan (Rp 20.000) untuk Halaman Riwayat
-$ambil_riwayat = mysqli_query($koneksi, "SELECT * FROM kas WHERE id_anggota = 1 AND jumlah = 20000 ORDER BY id_kas ASC");
+$ambil_riwayat = mysqli_query($connection, "SELECT * FROM kas WHERE user_id = '$idUser' ORDER BY id ASC");
 
 // 5. Hitung Akumulasi Total Pembayaran & Transaksi untuk Laporan secara Live
-$hitung_laporan = mysqli_query($koneksi, "SELECT SUM(jumlah) AS total_bayar, COUNT(id_kas) AS total_transaksi FROM kas WHERE id_anggota = 1");
+$hitung_laporan = mysqli_query($connection, "SELECT SUM(nominal) AS total_bayar, COUNT(id) AS total_transaksi FROM kas WHERE user_id = '$idUser'");
 $laporan = mysqli_fetch_assoc($hitung_laporan);
 
 // Menentukan tab mana yang sedang aktif saat diklik (Bawaan awal: kas_saya)
@@ -34,8 +34,8 @@ $tab_aktif = isset($_GET['halaman']) ? $_GET['halaman'] : 'kas_saya';
     <div class="sidebar">
         <div class="judul-aplikasi">KAS KELAS</div>
         <div class="foto-profil"></div>
-        <div class="info-box"><?= htmlspecialchars($user['nama']); ?></div>
-        <div class="info-box">👤 <?= htmlspecialchars($user['peran']); ?></div>
+        <div class="info-box"><?= htmlspecialchars($user['name']); ?></div>
+        <div class="info-box">👤 <?= htmlspecialchars($user['role']); ?></div>
         
         <div class="status-tanggungan">✓ Tidak ada tanggungan</div>
         </div>
@@ -68,7 +68,7 @@ $tab_aktif = isset($_GET['halaman']) ? $_GET['halaman'] : 'kas_saya';
                 </div>
                 <div class="kartu">
                     <span class="label-kartu">Total Bayar Kas Perbulan</span>
-                    <span class="nilai-kartu">Rp 20.000</span>
+                    <span class="nilai-kartu">Rp. <?php echo $ambil_riwayat ?></span>
                 </div>
                 <div class="kartu">
                     <span class="label-kartu">Status</span>

@@ -1,0 +1,34 @@
+<?php
+/**
+ * @var array{
+ *     img_profile: ?string,
+ * } $data
+ */
+?>
+
+<header>
+    <nav>
+        <a href="dashboard.php">Dashboard</a>
+        <a href="students.php">Siswa</a>
+        <a href="income.php">Pemasukan</a>
+        <a href="expenditure.php">Pengeluaran</a>
+        <a href="">Laporan</a>
+    </nav>
+    <div class="header-submenu">
+        <div class="setting">
+            <img src="../../assets/logos/setting.svg" alt="Setting" onclick="return confirm('Settings');">
+        </div>
+        <div class="header-profile">
+            <?php if ($data['img_profile'] !== null) {
+            ?>
+                <img src="<?php echo $data['img_profile'] ?>" alt="Profile" onclick="return confirm('Profile');">
+            <?php
+            } else {
+            ?>
+                <img src="../../assets/logos/person.svg" alt="Profile" onclick="return confirm('Profile');">
+            <?php
+            }
+            ?>
+        </div>
+    </div>
+</header>

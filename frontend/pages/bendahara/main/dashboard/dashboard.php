@@ -1,11 +1,7 @@
 <?php
 include_once __DIR__ . '/../../../../../backend/connection.php';
 require __DIR__ . '/../../../../../backend/auth.php';
-
-$idUser = $_SESSION['id'];
-$query = mysqli_query($connection, "select * from users where id = '$idUser'");
-$data = mysqli_fetch_assoc($query);
-
+include __DIR__ . '/../../../../../backend/auth/getUserData.php';
 
 $class = $data['class_name'];
 
@@ -25,58 +21,15 @@ $queryKas = mysqli_query($connection, "select * from kas");
     <link rel="stylesheet" href="../../styles/sidebar.css">
     <link rel="stylesheet" href="../../styles/header.css">
     <link rel="stylesheet" href="../../styles/dashboard.css">
+    <link rel="stylesheet" href="../../styles/logout_modal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body>
     <main class="container">
-        <section class="sidebar">
-            <div class="profile">
-                <?php if ($data['img_profile'] !== null) {
-                ?>
-                    <img src="<?php echo $data['img_profile'] ?>" alt="Photo Profile" class="profile-img">
-                <?php
-                } else {
-                ?>
-                    <img src="../../assets/logos/person.svg" alt="Photo Profile" class="profile-img">
-                <?php
-                }
-                ?>
-                <div class="profile-name">
-                    <p><?php echo $data['name']; ?></p>
-                </div>
-                <div class="profile-role">
-                    <p><?php echo $data['role']; ?></p>
-                </div>
-            </div>
-            <a href="/kas-kelas/backend/auth/logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?');" class="logout">Logout</a>
-        </section>
+        <?php include __DIR__ . '/../../components/sidebar.php' ?>
         <section class="dashboard">
-            <header>
-                <nav>
-                    <a href="dashboard.php">Dashboard</a>
-                    <a href="students.php">Siswa</a>
-                    <a href="income.php">Pemasukan</a>
-                    <a href="expenditure.php">Pengeluaran</a>
-                    <a href="">Laporan</a>
-                </nav>
-                <div class="header-submenu">
-                    <div class="setting">
-                        <img src="../../assets/logos/setting.svg" alt="Setting" onclick="return confirm('Settings');">
-                    </div>
-                    <div class="header-profile">
-                        <?php if ($data['img_profile'] !== null) {
-                        ?>
-                            <img src="<?php echo $data['img_profile'] ?>" alt="Profile" onclick="return confirm('Profile');">
-                        <?php
-                        } else {
-                        ?>
-                            <img src="../../assets/logos/person.svg" alt="Profile" onclick="return confirm('Profile');">
-                        <?php
-                        }
-                        ?>
-                    </div>
-                </div>
-            </header>
+            <?php include __DIR__ . '/../../components/header.php' ?>
             <div class="card-group">
                 <div class="card">
                     <h3>SALDO KAS SAAT INI</h3>
@@ -117,8 +70,10 @@ $queryKas = mysqli_query($connection, "select * from kas");
                 }
                 ?>
             </table>
+            <?php include __DIR__ . '../../../components/modalLogout.php' ?>
         </section>
     </main>
+    <script src="../../scripts/logout_modal.js"></script>
 </body>
 
 </html>
