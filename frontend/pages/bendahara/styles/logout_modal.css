@@ -46,18 +46,18 @@
     background: #FEE2E2;
     color: #DC2626;
     border-radius: 50%;
-    font-size: 25px;
+    font-size: 1.5rem;
 }
 
 .modal h2 {
-    font-size: 22px;
+    font-size: 1.3rem;
     font-weight: 700;
     color: #1E293B;
     margin: 0 0 12px;
 }
 
 .modal p {
-    font-size: 14px;
+    font-size: 0.8rem;
     line-height: 1.7;
     color: #64748B;
     margin: 0;
@@ -74,7 +74,7 @@
     padding: 13px 16px;
     border: none;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;

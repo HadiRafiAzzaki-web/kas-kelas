@@ -34,16 +34,17 @@ $queryStudents = mysqli_query($connection, "select * from users where role = 'si
                     <option value="belum_lunas">Belum Lunas</option>
                 </select>
             </div>
-            <table border="1" id="studentTable">
+            <table id="studentTable">
                 <thead>
                     <tr>
-                        <th>ABSEN</th>
-                        <th>NAMA</th>
-                        <th>STATUS KAS</th>
-                        <th>AKSI</th>
+                        <th>Absen</th>
+                        <th>Nama</th>
+                        <th>Status Kas</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
+                    <?php if (mysqli_num_rows($queryStudents) > 0): ?>
                     <?php
                     $no = 1;
                     date_default_timezone_set("Asia/Jakarta");
@@ -72,7 +73,6 @@ $queryStudents = mysqli_query($connection, "select * from users where role = 'si
                         } else {
                             $status = "belum_lunas";
                         }
-
                     ?>
                         <tr>
                             <td><?php echo $no++ ?></td>
@@ -83,9 +83,14 @@ $queryStudents = mysqli_query($connection, "select * from users where role = 'si
                     <?php
                     }
                     ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="4">Belum ada siswa</td>
+                        </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
-            <?php include __DIR__ . '../../../components/modalLogout.php' ?>
+            <?php include __DIR__ . '/../../components/modalLogout.php' ?>
         </section>
     </main>
     <script src="../../scripts/filterStudent.js"></script>

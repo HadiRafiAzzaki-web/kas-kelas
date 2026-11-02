@@ -1,9 +1,7 @@
 <?php
-include __DIR__ . '/../connection.php';
-include __DIR__ . '/../auth.php';
-include __DIR__ . '/../auth/getUserData.php';
-
-$class = $data['class_name'];
+include __DIR__ . '/../../connection.php';
+include __DIR__ . '/../../auth.php';
+include __DIR__ . '/../../auth/getUserData.php';
 
 $userId = $_POST['user_id'] ?? $idUser;
 $category = $_POST['category'];

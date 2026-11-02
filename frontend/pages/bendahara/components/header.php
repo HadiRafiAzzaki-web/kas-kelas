@@ -12,7 +12,7 @@
         <a href="students.php">Siswa</a>
         <a href="income.php">Pemasukan</a>
         <a href="expenditure.php">Pengeluaran</a>
-        <a href="">Laporan</a>
+        <a href="report.php">Laporan</a>
     </nav>
     <div class="header-submenu">
         <div class="setting">

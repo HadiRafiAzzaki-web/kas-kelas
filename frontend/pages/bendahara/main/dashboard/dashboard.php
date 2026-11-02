@@ -2,13 +2,8 @@
 include_once __DIR__ . '/../../../../../backend/connection.php';
 require __DIR__ . '/../../../../../backend/auth.php';
 include __DIR__ . '/../../../../../backend/auth/getUserData.php';
-
-$class = $data['class_name'];
-
-$queryStudents = mysqli_query($connection, "Select * from users where class_name = '$class'");
-$countStudents = mysqli_num_rows($queryStudents);
-
-$queryKas = mysqli_query($connection, "select * from kas");
+include __DIR__ . '/../../../utils/numberFormat.php';
+include __DIR__ . '/../../../../../backend/queries/bendahara/dashboard_query.php';
 ?>
 
 <!DOCTYPE html>
@@ -32,43 +27,45 @@ $queryKas = mysqli_query($connection, "select * from kas");
             <?php include __DIR__ . '/../../components/header.php' ?>
             <div class="card-group">
                 <div class="card">
-                    <h3>SALDO KAS SAAT INI</h3>
-                    <p>Rp. 2.000.000</p>
+                    <h4>Saldo Kas Saat Ini</h4>
+                    <p><?php echo rupiah($balanceData) ?></p>
                 </div>
                 <div class="card">
-                    <h3>PEMASUKAN BULAN INI</h3>
-                    <p>Rp. 2.000.000</p>
+                    <h4>Pemasukan Bulan Ini</h4>
+                    <p><?php echo rupiah($incomeData) ?></p>
                 </div>
                 <div class="card">
-                    <h3>PENGELUARAN BULAN INI</h3>
-                    <p>Rp. 2.000.000</p>
+                    <h4>Pengeluaran Bulan Ini</h4>
+                    <p><?php echo rupiah($expendData) ?></p>
                 </div>
                 <div class="card">
-                    <h3>JUMLAH SISWA</h3>
+                    <h4>Jumlah Siswa</h4>
                     <p><?php echo $countStudents ?></p>
                 </div>
             </div>
-            <table border="1">
-                <tr>
-                    <th>TANGGAL</th>
-                    <th>KETERANGAN</th>
-                    <th>JENIS</th>
-                    <th>NOMINAL</th>
-                </tr>
-                <?php
-                $no = 1;
-
-                while ($kas = mysqli_fetch_assoc($queryKas)) {
-                ?>
+            <table>
+                <thead>
                     <tr>
-                        <td><?php echo $kas['date'] ?></td>
-                        <td><?php echo $kas['description'] ?></td>
-                        <td><?php echo $kas['category'] ?></td>
-                        <td>Rp. <?php echo $kas['nominal'] ?></td>
+                        <th>Tanggal</th>
+                        <th>Keterangan</th>
+                        <th>Jenis</th>
+                        <th>Nominal</th>
                     </tr>
-                <?php
-                }
-                ?>
+                </thead>
+                <tbody>
+                    <?php if (mysqli_num_rows($queryKas) > 0): ?>
+                        <?php while ($kas = mysqli_fetch_assoc($queryKas)): ?>
+                            <tr>
+                                <td><?php echo $kas['date'] ?></td>
+                                <td><?php echo $kas['description'] ?></td>
+                                <td><?php echo $kas['category'] ?></td>
+                                <td>Rp. <?php echo $kas['nominal'] ?></td>
+                            </tr>
+                        <?php endwhile; ?>
+                    <?php else: ?>
+                        <?php include __DIR__ . '/../../components/noData.php' ?>
+                    <?php endif; ?>
+                </tbody>
             </table>
             <?php include __DIR__ . '../../../components/modalLogout.php' ?>
         </section>

@@ -49,26 +49,32 @@ body {
     outline: none;
 }
 
-table {
-    width: 100%;
+.dashboard table {
     margin-top: 30px;
-    font-size: 1rem;
+    width: 100%;
     border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
 }
 
-th {
-    background-color: #2563EB;
-    color: white;
-    border: 1px solid #D1D5DB;
-    padding: 12px;
+.dashboard th,
+.dashboard td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
 }
 
-td {
-    vertical-align: middle;
-    text-align: center;
-    background-color: white;
-    font-size: 1rem;
-    padding: 10px;
-    border: 1px solid #D1D5DB;
-    color: #1F2937;
+.dashboard th {
+    background: #d9ecff;
+    color: #222;
+    font-weight: 600;
+}
+
+.dashboard tbody tr:hover {
+    background: #f5f9ff;
+}
+
+.dashboard tbody tr:last-child td {
+    border-bottom: none;
 }

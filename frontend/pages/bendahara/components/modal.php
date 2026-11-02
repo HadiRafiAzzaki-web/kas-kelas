@@ -28,7 +28,7 @@ if ($isIncome) {
             <h2><?php $isIncome ? 'Tambah Pemasukan' : 'Tambah Pengeluaran'; ?></h2>
             <p><?php $isIncome ? 'Catat Pembayaran Siswa' : 'Catat Pengeluaran Kas Kelas'; ?></p>
         </div>
-        <form action="/kas-kelas/backend/bendahara/add_controller.php" method="post">
+        <form action="/kas-kelas/backend/controllers/bendahara/add_controller.php" method="post">
             <input type="hidden" name="category" value="<?php echo $isIncome ? 'income' : 'expend'; ?>">
             <table class="input-form">
                 <?php if ($isIncome): ?>
