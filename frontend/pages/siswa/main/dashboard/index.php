@@ -23,6 +23,7 @@ $tab_aktif = isset($_GET['halaman']) ? $_GET['halaman'] : 'kas_saya';
     <link rel="stylesheet" href="../../styles/sidebar.css">
     <link rel="stylesheet" href="../../styles/header.css">
     <link rel="stylesheet" href="../../styles/index.css">
+    <link rel="stylesheet" href="../../styles/logout_modal.css">
 </head>
 <body>
     <main class="container">
@@ -30,9 +31,10 @@ $tab_aktif = isset($_GET['halaman']) ? $_GET['halaman'] : 'kas_saya';
         <section class="dashboard">
             <?php include __DIR__ . '/../../../components/header.php' ?>
         </section>
+        <?php include __DIR__ . '/../../../components/modalLogout.php' ?>
     </main>
 
 
-
+<script src="../../scripts/logout_modal.js"></script>
 </body>
 </html>

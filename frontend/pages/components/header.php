@@ -1,6 +1,7 @@
 <?php
 /**
  * @var array{
+ *     role: string,
  *     img_profile: ?string,
  * } $data
  */
@@ -25,19 +26,16 @@
     <?php endif; ?>
     <div class="header-submenu">
         <div class="setting">
-            <img src="../../../../assets/logos/setting.svg" alt="Setting" onclick="return confirm('Settings');">
+            <a href="http://localhost/kas-kelas/frontend/pages/components/settings.php">
+                <img src="http://localhost/kas-kelas/frontend/assets/logos/setting.svg" alt="Setting">
+            </a>
         </div>
         <div class="header-profile">
-            <?php if ($data['img_profile'] !== null) {
-            ?>
-                <img src="<?php echo $data['img_profile'] ?>" alt="Profile" onclick="return confirm('Profile');">
-            <?php
-            } else {
-            ?>
-                <img src="../../../../assets/logos/person.svg" alt="Profile" onclick="return confirm('Profile');">
-            <?php
-            }
-            ?>
+            <?php if ($data['img_profile'] !== null && $data['img_profile'] !== '') { ?>
+                <img src="http://localhost/kas-kelas/frontend/assets/uploads/profiles/<?php echo basename($data['img_profile']); ?>" alt="Profile" onclick="return confirm('Profile');">
+            <?php } else { ?>
+                <img src="http://localhost/kas-kelas/frontend/assets/logos/person.svg" alt="Profile" onclick="return confirm('Profile');">
+            <?php } ?>
         </div>
     </div>
 </header>

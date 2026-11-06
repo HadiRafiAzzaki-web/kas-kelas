@@ -10,13 +10,13 @@
 
 <section class="sidebar">
     <div class="profile">
-        <?php if ($data['img_profile'] !== null) {
+        <?php if ($data['img_profile'] !== null && $data['img_profile'] !== '') {
         ?>
-            <img src="<?php echo $data['img_profile'] ?>" alt="Photo Profile" class="profile-img">
+            <img src="http://localhost/kas-kelas/frontend/assets/uploads/profiles/<?php echo basename($data['img_profile']); ?>" alt="Photo Profile" class="profile-img">
         <?php
         } else {
         ?>
-            <img src="../../../../assets/logos/person.svg" alt="Photo Profile" class="profile-img">
+            <img src="http://localhost/kas-kelas/frontend/assets/logos/person.svg" alt="Photo Profile" class="profile-img">
         <?php
         }
         ?>
