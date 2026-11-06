@@ -7,6 +7,7 @@
 ?>
 
 <header>
+    <?php if ($data['role'] === 'bendahara'): ?>
     <nav>
         <a href="dashboard.php">Dashboard</a>
         <a href="students.php">Siswa</a>
@@ -14,9 +15,17 @@
         <a href="expenditure.php">Pengeluaran</a>
         <a href="report.php">Laporan</a>
     </nav>
+    <?php else : ?>
+    <nav>
+        <a href="index.php">Dashboard</a>
+        <a href="kas_saya.php">Kas Saya</a>
+        <a href="riwayat.php">Riwayat</a>
+        <a href="laporan.php">Laporan</a>
+    </nav>
+    <?php endif; ?>
     <div class="header-submenu">
         <div class="setting">
-            <img src="../../assets/logos/setting.svg" alt="Setting" onclick="return confirm('Settings');">
+            <img src="../../../../assets/logos/setting.svg" alt="Setting" onclick="return confirm('Settings');">
         </div>
         <div class="header-profile">
             <?php if ($data['img_profile'] !== null) {
@@ -25,7 +34,7 @@
             <?php
             } else {
             ?>
-                <img src="../../assets/logos/person.svg" alt="Profile" onclick="return confirm('Profile');">
+                <img src="../../../../assets/logos/person.svg" alt="Profile" onclick="return confirm('Profile');">
             <?php
             }
             ?>

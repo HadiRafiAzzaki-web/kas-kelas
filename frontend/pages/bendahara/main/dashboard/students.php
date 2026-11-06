@@ -23,9 +23,9 @@ $queryStudents = mysqli_query($connection, "select * from users where role = 'si
 
 <body>
     <main class="container">
-        <?php include __DIR__ . '/../../components/sidebar.php' ?>
+        <?php include __DIR__ . '/../../../components/sidebar.php' ?>
         <section class="dashboard">
-            <?php include __DIR__ . '/../../components/header.php' ?>
+            <?php include __DIR__ . '/../../../components/header.php' ?>
             <div class="filter-group">
                 <input type="text" name="search" placeholder="Cari Nama Siswa" id="searchStudent" class="search-student">
                 <select name="filter" id="statusFilter" class="filter-student">
@@ -90,7 +90,7 @@ $queryStudents = mysqli_query($connection, "select * from users where role = 'si
                     <?php endif; ?>
                 </tbody>
             </table>
-            <?php include __DIR__ . '/../../components/modalLogout.php' ?>
+            <?php include __DIR__ . '/../../../components/modalLogout.php' ?>
         </section>
     </main>
     <script src="../../scripts/filterStudent.js"></script>

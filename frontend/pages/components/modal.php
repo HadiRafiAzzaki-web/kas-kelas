@@ -4,8 +4,8 @@
  * @var string  $transactionType
  */
 
-include __DIR__ . '/../../../../backend/connection.php';
-include __DIR__ . '/../../../../backend/auth/getUserData.php';
+include __DIR__ . '/../../../backend/connection.php';
+include __DIR__ . '/../../../backend/auth/getUserData.php';
 
 $isIncome = ($transactionType === 'income');
 $students = [];

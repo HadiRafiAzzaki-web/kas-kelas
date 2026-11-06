@@ -22,9 +22,9 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/dashboard_query.php
 
 <body>
     <main class="container">
-        <?php include __DIR__ . '/../../components/sidebar.php' ?>
+        <?php include __DIR__ . '/../../../components/sidebar.php' ?>
         <section class="dashboard">
-            <?php include __DIR__ . '/../../components/header.php' ?>
+            <?php include __DIR__ . '/../../../components/header.php' ?>
             <div class="card-group">
                 <div class="card">
                     <h4>Saldo Kas Saat Ini</h4>
@@ -63,11 +63,11 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/dashboard_query.php
                             </tr>
                         <?php endwhile; ?>
                     <?php else: ?>
-                        <?php include __DIR__ . '/../../components/noData.php' ?>
+                        <?php include __DIR__ . '/../../../components/noData.php' ?>
                     <?php endif; ?>
                 </tbody>
             </table>
-            <?php include __DIR__ . '../../../components/modalLogout.php' ?>
+            <?php include __DIR__ . '/../../../components/modalLogout.php' ?>
         </section>
     </main>
     <script src="../../scripts/logout_modal.js"></script>

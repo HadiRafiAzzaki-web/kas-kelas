@@ -16,16 +16,19 @@
         <?php
         } else {
         ?>
-            <img src="../../assets/logos/person.svg" alt="Photo Profile" class="profile-img">
+            <img src="../../../../assets/logos/person.svg" alt="Photo Profile" class="profile-img">
         <?php
         }
         ?>
         <div class="profile-name">
-            <p><?php echo $data['name']; ?></p>
+            <div><?php echo $data['name']; ?></div>
         </div>
         <div class="profile-role">
-            <p><?php echo $data['role']; ?></p>
+            <div><?php echo $data['role']; ?></div>
         </div>
+        <?php if ($data['role'] === 'siswa'): ?>
+        <div class="status">✓ Tidak ada tanggungan</div>
+        <?php endif; ?>
     </div>
     <button type="button" class="logout" id="logoutModal">Logout</button>
 </section>

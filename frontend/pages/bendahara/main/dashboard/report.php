@@ -21,9 +21,9 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/report_query.php';
 
 <body>
     <main class="container">
-        <?php include __DIR__ . '/../../components/sidebar.php' ?>
+        <?php include __DIR__ . '/../../../components/sidebar.php' ?>
         <section class="dashboard">
-            <?php include __DIR__ . '/../../components/header.php' ?>
+            <?php include __DIR__ . '/../../../components/header.php' ?>
             <h3>LAPORAN KEUANGAN</h3>
             <p>Kelas <?php echo $class ?></p>
             <form method="GET">

@@ -22,9 +22,9 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/income_query.php';
 
 <body>
     <main class="container">
-        <?php include __DIR__ . '/../../components/sidebar.php' ?>
+        <?php include __DIR__ . '/../../../components/sidebar.php' ?>
         <section class="dashboard">
-            <?php include __DIR__ . '/../../components/header.php' ?>
+            <?php include __DIR__ . '/../../../components/header.php' ?>
             <?php if ($checkQueryExist > 0): ?>
                 <div class="submenu">
                     <button type="button" class="open-modal">Tambah Pemasukan</button>
@@ -60,10 +60,10 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/income_query.php';
                     </tbody>
                 </table>
             <?php else: ?>
-                <?php include __DIR__ . '/../../components/noData.php' ?>
+                <?php include __DIR__ . '/../../../components/noData.php' ?>
             <?php endif; ?>
-            <?php include __DIR__ . '/../../components/modal.php'; ?>
-            <?php include __DIR__ . '/../../components/modalLogout.php'; ?>
+            <?php include __DIR__ . '/../../../components/modal.php'; ?>
+            <?php include __DIR__ . '/../../../components/modalLogout.php'; ?>
         </section>
     </main>
     <script src="../../scripts/filterIncome.js"></script>

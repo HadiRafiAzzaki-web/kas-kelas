@@ -1,12 +1,9 @@
 <?php
-include 'koneksi.php';
+include __DIR__ . '/../../../../../backend/connection.php';
+require __DIR__ . '/../../../../../backend/auth.php';
+include __DIR__ . '/../../../../../backend/auth/getUserData.php';
 
-// Ambil info profil anggota
-$ambil_user = mysqli_query($koneksi, "SELECT * FROM anggota WHERE id_anggota = 1");
-$user = mysqli_fetch_assoc($ambil_user);
-
-// Ambil data bulanan (Rp 20.000) sesuai Gambar 2
-$ambil_riwayat = mysqli_query($koneksi, "SELECT * FROM kas WHERE id_anggota = 1 AND jumlah = 20000 ORDER BY id_kas ASC");
+$ambil_riwayat = mysqli_query($connection, "SELECT * FROM kas WHERE id_anggota = '$idUser' AND jumlah = 20000 ORDER BY id_kas ASC");
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -22,8 +19,8 @@ $ambil_riwayat = mysqli_query($koneksi, "SELECT * FROM kas WHERE id_anggota = 1 
 
     <div class="sidebar">
         <div class="foto-profil"></div>
-        <div class="info-box"><?= $user['nama']; ?></div>
-        <div class="info-box">👤 <?= $user['peran']; ?></div>
+        <div class="info-box"><?= $data['name']; ?></div>
+        <div class="info-box">👤 <?= $data['role']; ?></div>
         
         <div class="status-tanggungan" style="color:#00cc44; background-color:#e8f5e9;">✓ Tidak ada tanggungan</div>
         <a href="riwayat.php" style="background-color:#4caf50; color:white; margin-bottom:8px; text-decoration:none; width:100%; padding:10px; border-radius:20px; font-weight:bold; font-size:13px; text-align:center;">+ BAYAR KAS</a>
