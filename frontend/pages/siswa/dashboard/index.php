@@ -39,7 +39,7 @@ $tab_aktif = isset($_GET['halaman']) ? $_GET['halaman'] : 'kas_saya';
         
         <div class="status-tanggungan">✓ Tidak ada tanggungan</div>
         </div>
-        <a href="#" class="tombol-logout">[→ LOGOUT</a>
+       <a href="logout.php" class="tombol-logout">[➔ LOGOUT</a>
     </div>
 
     <!-- ==================== AREA ISI SEBELAH KANAN ==================== -->

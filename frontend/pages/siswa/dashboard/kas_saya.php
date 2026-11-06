@@ -1,12 +1,12 @@
 <?php
-include 'koneksi.php';
+include __DIR__ . '/../../../../backend/connection.php';
 
 // Ambil info profil anggota
-$ambil_user = mysqli_query($koneksi, "SELECT * FROM anggota WHERE id_anggota = 1");
+$ambil_user = mysqli_query($connection, "SELECT * FROM anggota WHERE id_anggota = 1");
 $user = mysqli_fetch_assoc($ambil_user);
 
 // Ambil data mingguan (Rp 5.000) sesuai Gambar 1
-$ambil_kas = mysqli_query($koneksi, "SELECT * FROM kas WHERE id_anggota = 1 AND jumlah = 5000 ORDER BY id_kas DESC");
+$ambil_kas = mysqli_query($connection, "SELECT * FROM kas WHERE id_anggota = 1 AND jumlah = 5000 ORDER BY id_kas DESC");
 ?>
 <!DOCTYPE html>
 <html lang="id">
