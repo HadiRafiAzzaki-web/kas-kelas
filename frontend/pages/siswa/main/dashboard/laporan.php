@@ -1,12 +1,10 @@
 <?php
-include 'koneksi.php';
+include __DIR__ . '/../../../../../backend/connection.php';
+require __DIR__ . '/../../../../../backend/auth.php';
+include __DIR__ . '/../../../../../backend/auth/getUserData.php';
 
-// Ambil info profil anggota
-$ambil_user = mysqli_query($koneksi, "SELECT * FROM anggota WHERE id_anggota = 1");
-$user = mysqli_fetch_assoc($ambil_user);
 
-// Hitung total bayar (SUM) dan jumlah baris transaksi kas (COUNT) secara live sesuai Gambar 3
-$hitung_total = mysqli_query($koneksi, "SELECT SUM(jumlah) AS total_bayar, COUNT(id_kas) AS total_transaksi FROM kas WHERE id_anggota = 1");
+$hitung_total = mysqli_query($connection, "SELECT SUM(jumlah) AS total_bayar, COUNT(id_kas) AS total_transaksi FROM kas WHERE id_anggota = '$idUser'");
 $laporan = mysqli_fetch_assoc($hitung_total);
 ?>
 <!DOCTYPE html>
@@ -23,8 +21,8 @@ $laporan = mysqli_fetch_assoc($hitung_total);
 
     <div class="sidebar">
         <div class="foto-profil"></div>
-        <div class="info-box"><?= $user['nama']; ?></div>
-        <div class="info-box">👤 <?= $user['peran']; ?></div>
+        <div class="info-box"><?= $data['name']; ?></div>
+        <div class="info-box">👤 <?= $data['role']; ?></div>
         
         <div class="status-tanggungan" style="color:#00cc44; background-color:#e8f5e9;">✓ Tidak ada tanggungan</div>
         <a href="riwayat.php" style="background-color:#4caf50; color:white; margin-bottom:8px; text-decoration:none; width:100%; padding:10px; border-radius:20px; font-weight:bold; font-size:13px; text-align:center;">+ BAYAR KAS</a>

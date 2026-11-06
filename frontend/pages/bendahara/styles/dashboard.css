@@ -25,54 +25,57 @@ body {
 
 .card-group {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
+    margin-bottom: 28px;
 }
 
-.card {
-    background-color: white;
+.card-group .card {
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+}
+
+.card-group .card h4 {
+    margin: 0 0 12px;
+    color: #555;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.card-group .card p {
+    margin: 0;
+    color: #194f96;
+    font-size: 1.3rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.dashboard table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
     border-radius: 8px;
-    border: 1px solid #2563EB;
-    text-align: center;
-    min-height: 150px;
     overflow: hidden;
 }
 
-.card h3 {
-    background-color: #2563EB ;
-    font-size: 1rem;
-    color: white;
-    font-weight: bold;
-    padding: 16px 8px;
+.dashboard th, .dashboard td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
 }
 
-.card p {
-    color: #1F2937;
-    font-size: 1rem;
+.dashboard th {
+    background: #d9ecff;
+    color: #222;
     font-weight: 600;
-    padding: 24px 8px;
 }
 
-table {
-    width: 100%;
-    margin-top: 30px;
-    font-size: 1rem;
-    border-collapse: collapse;
+.dashboard tbody tr:hover {
+    background: #f5f9ff;
 }
 
-th {
-    background-color: #2563EB;
-    color: white;
-    border: 1px solid #D1D5DB;
-    padding: 12px;
-}
-
-td {
-    vertical-align: middle;
-    text-align: center;
-    background-color: white;
-    font-size: 1rem;
-    padding: 10px;
-    border: 1px solid #D1D5DB;
-    color: #1F2937;
+.dashboard tbody tr:last-child td {
+    border-bottom: none;
 }

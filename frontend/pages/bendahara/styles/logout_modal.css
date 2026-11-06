@@ -1,0 +1,108 @@
+.modal-logout-container {
+    z-index: 101;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(5px);
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-logout-container.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.modal {
+    background: #fff;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 30px;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    transform: translateY(20px) scale(0.96);
+    transition: transform 0.25s ease;
+}
+
+.modal-logout-container.show .modal {
+    transform: translateY(0) scale(1);
+}
+
+.modal-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #FEE2E2;
+    color: #DC2626;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.modal h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 0 0 12px;
+}
+
+.modal p {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: #64748B;
+    margin: 0;
+}
+
+.group-btn {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.group-btn button {
+    flex: 1;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.close-btn {
+    background: #F1F5F9;
+    color: #475569;
+}
+
+.close-btn:hover {
+    background: #E2E8F0;
+}
+
+.logout-btn {
+    background: #DC2626;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.logout-btn:hover {
+    background: #B91C1C;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+}
+
+.group-btn button:active {
+    transform: scale(0.97);
+}

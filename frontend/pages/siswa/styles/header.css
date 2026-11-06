@@ -1,0 +1,59 @@
+header {
+    position: sticky;
+    z-index: 100;
+    top: 0;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+nav a {
+    color: #555555;
+    text-decoration: none;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 25px;
+}
+
+nav a:hover {
+    transition: 300ms ease;
+    background-color: #1e88e5;
+    color: #ffffff;
+}
+
+.header-submenu {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
+.setting img {
+    background-color: #90CAF9;
+    padding: 8px;
+    border-radius: 5px;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+}
+
+.header-profile img {
+    background-color: #90CAF9;
+    padding: 8px;
+    border-radius: 5px;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+}

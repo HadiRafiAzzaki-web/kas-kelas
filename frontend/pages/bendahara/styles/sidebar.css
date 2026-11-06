@@ -28,16 +28,7 @@
     padding: 12px;
 }
 
-.profile-name {
-    min-width: 50px;
-    text-align: center;
-    background-color: white;
-    padding: 12px;
-    border-radius: 5px;
-    border: 2px solid #5469f1;
-}
-
-.profile-role {
+.profile-name, .profile-role {
     min-width: 50px;
     text-align: center;
     background-color: white;

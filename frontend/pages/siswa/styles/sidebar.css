@@ -1,0 +1,72 @@
+.sidebar {
+    position: sticky;
+    top: 0;
+    width: 20%;
+    background-color: #90caf9;
+    padding: 30px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}   
+
+.profile .profile-img {
+    width: 80px;
+    height: 80px;
+    background-color: #ffffff;
+    border-radius: 80px;
+    padding: 12px;
+    border: 3px solid #64b5f6;
+}
+
+.profile-name .profile-role {
+    background-color: #ffffff;
+    color: #1565c0;
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.status {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    font-size: 12px;
+    padding: 10px;
+    border-radius: 15px;
+    width: 100%;
+    margin-top: auto;
+    margin-bottom: 12px;
+    text-align: center;
+    font-weight: 700;
+    border: 1px solid #a5d6a7;
+}
+
+.logout {
+    background-color: #DC2626;
+    color: #ffffff;
+    width: 100%;
+    padding: 10px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+}
+
+.logout:hover {
+    transition: 300ms ease;
+    background-color: #B91C1C;
+}
