@@ -1,80 +1,79 @@
 <?php
-include __DIR__ . '/../../../../../backend/connection.php';
+include_once __DIR__ . '/../../../../../backend/connection.php';
 require __DIR__ . '/../../../../../backend/auth.php';
 include __DIR__ . '/../../../../../backend/auth/getUserData.php';
 
-// Ambil data mingguan (Rp 5.000) sesuai Gambar 1
-$ambil_kas = mysqli_query($connection, "SELECT * FROM kas WHERE id_anggota = '$idUser' ORDER BY id_kas DESC");
+if (!function_exists('rupiah')) {
+    function rupiah($angka) {
+        return "Rp. " . number_format((float)$angka, 0, ',', '.');
+    }
+}
+
+$namaUser = mysqli_real_escape_string($connection, $data['name'] ?? '');
+$queryKas = mysqli_query($connection, "SELECT * FROM kas WHERE category = 'income' AND description LIKE '%$namaUser%' ORDER BY date DESC");
 ?>
+
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
-    <title>Kas Kelas - Kas Saya</title>
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kas Saya</title>
+    <link rel="stylesheet" href="../../styles/sidebar.css?v=3">
+    <link rel="stylesheet" href="../../styles/header.css?v=3">
+    <link rel="stylesheet" href="../../styles/index.css?v=3">
+    <link rel="stylesheet" href="../../styles/logout_modal.css">
+    <link rel="stylesheet" href="https://jsdelivr.net">
 </head>
+
 <body>
-
-<div class="wadah-utama">
-    <div class="judul-aplikasi">KAS SAYA</div>
-
-    <div class="sidebar">
-        <div class="foto-profil"></div>
-        <div class="info-box"><?= $data['name']; ?></div>
-        <div class="info-box">👤 <?= $data['role']; ?></div>
-        
-        <div class="status-tanggungan" style="color:#00cc44; background-color:#e8f5e9;">✓ Tidak ada tanggungan</div>
-        <a href="riwayat.php" style="background-color:#4caf50; color:white; margin-bottom:8px; text-decoration:none; width:100%; padding:10px; border-radius:20px; font-weight:bold; font-size:13px; text-align:center;">+ BAYAR KAS</a>
-        <a href="#" class="tombol-logout">[→ LOGOUT</a>
-    </div>
-
-    <div class="konten-kanan">
-        <div class="menu-atas">
-            <div class="navigasi">
-                <a href="kas_saya.php" class="aktif">Kas saya</a>
-                <a href="riwayat.php">Riwayat</a>
-                <a href="laporan.php">Laporan</a>
-            </div>
-            <div class="ikon-kanan">
-                <div class="lingkaran-ikon">⚙</div>
-                <div class="lingkaran-ikon">🔔</div>
-                <div class="foto-mini"></div>
-            </div>
-        </div>
-
-        <div class="baris-kartu">
-            <div class="kartu">
-                <span class="label-kartu">KAS SETIAP SEMINGGU</span>
-                <span class="nilai-kartu">Rp 5.000</span>
-            </div>
-            <div class="kartu">
-                <span class="label-kartu">TOTAL BAYAR KAS PERBULAN</span>
-                <span class="nilai-kartu">Rp 20.000</span>
-            </div>
-            <div class="kartu">
-                <span class="label-kartu">STATUS</span>
-                <span class="nilai-kartu lunas">✓ LUNAS</span>
-            </div>
-        </div>
-
-        <div class="area-tabel">
-            <div class="header-tabel-custom">
-                <span>PERIODE</span>
-                <span>JUMLAH</span>
-                <span>STATUS</span>
-            </div>
-            <div class="isi-tabel-scroll">
-                <?php while($data = mysqli_fetch_assoc($ambil_kas)) { ?>
-                <div class="baris-data">
-                    <span><?= date('d/m/Y', strtotime($data['tanggal'])); ?></span>
-                    <span>Rp <?= number_format($data['jumlah'], 0, ',', '.'); ?></span>
-                    <span><?= $data['status']; ?></span>
+    <main class="container">
+        <?php include __DIR__ . '/../../../components/sidebar.php' ?>
+        <section class="dashboard">
+            <?php include __DIR__ . '/../../../components/header.php' ?>
+            <div class="card-group" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="card">
+                    <h4>Kas Setiap Seminggu</h4>
+                    <p><?php echo rupiah(5000) ?></p>
                 </div>
-                <?php } ?>
+                <div class="card">
+                    <h4>Total Bayar Kas Perbulan</h4>
+                    <p><?php echo rupiah(20000) ?></p>
+                </div>
+                <div class="card">
+                    <h4>Status</h4>
+                    <p>✓ LUNAS</p>
+                </div>
             </div>
-        </div>
-    </div>
-</div>
-
+            <table>
+                <thead>
+                    <tr>
+                        <th>PERIODE</th>
+                        <th>JUMLAH</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if ($queryKas && mysqli_num_rows($queryKas) > 0): ?>
+                        <?php while ($kas = mysqli_fetch_assoc($queryKas)): ?>
+                            <tr>
+                                <td><?php echo date('d/m/Y', strtotime($kas['date'])) ?></td>
+                                <td><?php echo rupiah($kas['nominal']) ?></td>
+                                <td>LUNAS</td>
+                            </tr>
+                        <?php endwhile; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="3" style="text-align: center;">Belum ada data kas</td>
+                        </tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+            <?php include __DIR__ . '/../../../components/modalLogout.php' ?>
+        </section>
+    </main>
+    <script src="../../scripts/logout_modal.js"></script>
 </body>
+
 </html>

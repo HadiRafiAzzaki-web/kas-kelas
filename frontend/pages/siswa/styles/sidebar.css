@@ -2,7 +2,7 @@
     position: sticky;
     top: 0;
     width: 20%;
-    background-color: #90caf9;
+    background: linear-gradient(180deg, #e879f9 0%, #f472b6 100%);
     padding: 30px 20px;
     min-height: 100vh;
     display: flex;
@@ -16,7 +16,8 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 30px;
+    gap: 20px;
+    width: 100%;
 }   
 
 .profile .profile-img {
@@ -25,48 +26,50 @@
     background-color: #ffffff;
     border-radius: 80px;
     padding: 12px;
-    border: 3px solid #64b5f6;
+    border: 3px solid #f5d0fe;
+    object-fit: cover;
 }
 
-.profile-name .profile-role {
+.profile-name, .profile-role {
     background-color: #ffffff;
-    color: #1565c0;
+    color: #86198f;
     width: 100%;
     padding: 12px;
-    border-radius: 25px;
+    border-radius: 10px;
+    border: 2px solid #f0abfc;
     font-weight: 700;
     font-size: 13px;
-    margin-bottom: 12px;
     text-align: center;
 }
 
 .status {
-    background-color: #e8f5e9;
-    color: #2e7d32;
+    background-color: #fce7f3;
+    color: #be185d;
     font-size: 12px;
     padding: 10px;
     border-radius: 15px;
     width: 100%;
-    margin-top: auto;
     margin-bottom: 12px;
     text-align: center;
     font-weight: 700;
-    border: 1px solid #a5d6a7;
+    border: 1px solid #f9a8d4;
 }
 
 .logout {
-    background-color: #DC2626;
+    background-color: #e11d48;
     color: #ffffff;
     width: 100%;
     padding: 10px;
     border-radius: 25px;
+    border: none;
     text-decoration: none;
     font-weight: 700;
     font-size: 13px;
     text-align: center;
+    cursor: pointer;
 }
 
 .logout:hover {
     transition: 300ms ease;
-    background-color: #B91C1C;
+    background-color: #be123c;
 }

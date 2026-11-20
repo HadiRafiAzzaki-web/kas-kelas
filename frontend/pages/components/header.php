@@ -5,23 +5,24 @@
  *     img_profile: ?string,
  * } $data
  */
+$halamanAktif = basename($_SERVER['PHP_SELF']);
 ?>
 
 <header>
     <?php if ($data['role'] === 'bendahara'): ?>
     <nav>
-        <a href="dashboard.php">Dashboard</a>
-        <a href="students.php">Siswa</a>
-        <a href="income.php">Pemasukan</a>
-        <a href="expenditure.php">Pengeluaran</a>
-        <a href="report.php">Laporan</a>
+        <a href="dashboard.php" class="<?= $halamanAktif === 'dashboard.php' ? 'active' : '' ?>">Dashboard</a>
+        <a href="students.php" class="<?= $halamanAktif === 'students.php' ? 'active' : '' ?>">Siswa</a>
+        <a href="income.php" class="<?= $halamanAktif === 'income.php' ? 'active' : '' ?>">Pemasukan</a>
+        <a href="expenditure.php" class="<?= $halamanAktif === 'expenditure.php' ? 'active' : '' ?>">Pengeluaran</a>
+        <a href="report.php" class="<?= $halamanAktif === 'report.php' ? 'active' : '' ?>">Laporan</a>
     </nav>
     <?php else : ?>
     <nav>
-        <a href="index.php">Dashboard</a>
-        <a href="kas_saya.php">Kas Saya</a>
-        <a href="riwayat.php">Riwayat</a>
-        <a href="laporan.php">Laporan</a>
+        <a href="index.php" class="<?= $halamanAktif === 'index.php' ? 'active' : '' ?>">Dashboard</a>
+        <a href="kas_saya.php" class="<?= $halamanAktif === 'kas_saya.php' ? 'active' : '' ?>">Kas Saya</a>
+        <a href="riwayat.php" class="<?= $halamanAktif === 'riwayat.php' ? 'active' : '' ?>">Riwayat</a>
+        <a href="laporan.php" class="<?= $halamanAktif === 'laporan.php' ? 'active' : '' ?>">Laporan</a>
     </nav>
     <?php endif; ?>
     <div class="header-submenu">

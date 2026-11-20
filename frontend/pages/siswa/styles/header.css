@@ -6,8 +6,8 @@ header {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    padding: 16px;
-    margin-bottom: 20px;
+    padding: 16px 24px;
+    margin-bottom: 24px;
 }
 
 nav {
@@ -18,18 +18,22 @@ nav {
     gap: 15px;
 }
 
+/* Warna tombol saat TIDAK diklik (Abu-abu) */
 nav a {
-    color: #555555;
+    background-color: #e2e8f0;
+    color: #475569;
     text-decoration: none;
     padding: 8px 20px;
     font-size: 13px;
     font-weight: 700;
     border-radius: 25px;
+    transition: 300ms ease;
 }
 
-nav a:hover {
-    transition: 300ms ease;
-    background-color: #1e88e5;
+/* Warna tombol saat DIKLIK / AKTIF / HOVER (Merah-Pink) */
+nav a:hover,
+nav a.active {
+    background-color: #f43f5e;
     color: #ffffff;
 }
 
@@ -40,17 +44,9 @@ nav a:hover {
     gap: 15px;
 }
 
-.setting img {
-    background-color: #90CAF9;
-    padding: 8px;
-    border-radius: 5px;
-    width: 35px;
-    height: 35px;
-    cursor: pointer;
-}
-
+.setting img,
 .header-profile img {
-    background-color: #90CAF9;
+    background-color: #f5d0fe;
     padding: 8px;
     border-radius: 5px;
     width: 35px;
