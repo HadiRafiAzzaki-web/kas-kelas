@@ -6,25 +6,19 @@ $username = $_POST['name'];
 $email = $_POST['email'];
 $password = $_POST['password'];
 
-$users = mysqli_query($connection, "select id, password, role from users where name = '$username' and email = '$email'");
+$users = mysqli_query($connection, "select id, password, role from users where name = '$username' and email = '$email' and password = '$password'");
 
 if ($user = mysqli_fetch_array($users)) {
-    if ($password === $user['password']) {
-        switch($user['role']) {
-            case 'siswa':
-                $_SESSION['id'] = $user['id'];
-                header("Location: /kas-kelas/frontend/pages/siswa/main/dashboard/index.php");
-                exit();
-            case 'bendahara':
-                $_SESSION['id'] = $user['id'];
-                header("Location: /kas-kelas/frontend/pages/bendahara/main/dashboard/dashboard.php");
-                exit();
-        }
-    } else {
-        echo "Password Salah";
-        exit();
+    $_SESSION['id'] = $user['id'];
+    switch ($user['role']) {
+        case 'siswa':
+            header("Location: /kas-kelas/frontend/pages/siswa/main/dashboard/index.php");
+            exit();
+        case 'bendahara':
+            header("Location: /kas-kelas/frontend/pages/bendahara/main/dashboard/dashboard.php");
+            exit();
     }
-} else {
-    echo "Username atau Email tidak ditemukan";
-    exit();
 }
+$_SESSION['error_login'] = "Nama, Email atau Password salah";
+header('Location: /kas-kelas/frontend/pages/auth/sign_in.php');
+exit();

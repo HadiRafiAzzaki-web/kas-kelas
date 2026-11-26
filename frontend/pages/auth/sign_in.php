@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -21,6 +25,12 @@
             <div class="login-card">
                 <h2>Sign In</h2>
                 <p class="subtitle">Masuk kembali ke akun KasKelas Anda</p>
+                <?php if (isset($_SESSION['error_login'])): ?>
+                    <div class="alert-error">
+                        <?php echo $_SESSION['error_login'] ?>
+                    </div>
+                    <?php unset($_SESSION['error_login']); ?>
+                <?php endif; ?>
                 <form action="/kas-kelas/backend/auth/sign_in_controller.php" method="post">
                     <div class="input-group">
                         <label for="name">Name:</label>
