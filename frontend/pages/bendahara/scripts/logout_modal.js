@@ -9,7 +9,7 @@ openLogoutModal.addEventListener('click', () => {
 
 yesLogoutModal.addEventListener('click', () => {
     window.location.href = '/kas-kelas/backend/auth/logout.php';
-})
+});
 
 closeLogoutModal.addEventListener('click', () => {
     modal_logout_container.classList.remove('show');

@@ -2,21 +2,8 @@
 include_once __DIR__ . '/../../../../../backend/connection.php';
 require __DIR__ . '/../../../../../backend/auth.php';
 include __DIR__ . '/../../../../../backend/auth/getUserData.php';
-
-if (!function_exists('rupiah')) {
-    function rupiah($angka) {
-        return "Rp. " . number_format((float)$angka, 0, ',', '.');
-    }
-}
-
-$namaUser = mysqli_real_escape_string($connection, $data['name'] ?? '');
-
-$queryKas = mysqli_query($connection, "SELECT * FROM kas WHERE category = 'income' AND description LIKE '%$namaUser%' ORDER BY date DESC LIMIT 5");
-$hitungTotal = mysqli_query($connection, "SELECT SUM(nominal) AS total_bayar, COUNT(id) AS total_transaksi FROM kas WHERE category = 'income' AND description LIKE '%$namaUser%'");
-$dataLaporan = $hitungTotal ? mysqli_fetch_assoc($hitungTotal) : [];
-
-$totalBayar = $dataLaporan['total_bayar'] ?? 0;
-$totalTransaksi = $dataLaporan['total_transaksi'] ?? 0;
+include __DIR__ . '/../../../utils/numberFormat.php';
+include __DIR__ . '/../../../../../backend/queries/siswa/index_query.php';
 ?>
 
 <!DOCTYPE html>
@@ -26,11 +13,10 @@ $totalTransaksi = $dataLaporan['total_transaksi'] ?? 0;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Siswa</title>
-    <link rel="stylesheet" href="../../styles/sidebar.css?v=3">
-    <link rel="stylesheet" href="../../styles/header.css?v=3">
-    <link rel="stylesheet" href="../../styles/index.css?v=3">
+    <link rel="stylesheet" href="../../styles/sidebar.css">
+    <link rel="stylesheet" href="../../styles/header.css">
+    <link rel="stylesheet" href="../../styles/index.css">
     <link rel="stylesheet" href="../../styles/logout_modal.css">
-    <link rel="stylesheet" href="https://jsdelivr.net">
 </head>
 
 <body>

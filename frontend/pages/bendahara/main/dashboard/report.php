@@ -73,8 +73,10 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/report_query.php';
                     <?php endif; ?>
                 </tbody>
             </table>
+            <?php include __DIR__ . '/../../../components/modalLogout.php' ?>
         </section>
     </main>
+    <script src="../../scripts/logout_modal.js"></script>
 </body>
 
 </html>

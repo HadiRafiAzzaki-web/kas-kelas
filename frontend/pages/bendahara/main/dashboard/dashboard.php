@@ -59,7 +59,7 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/dashboard_query.php
                                 <td><?php echo $kas['date'] ?></td>
                                 <td><?php echo $kas['description'] ?></td>
                                 <td><?php echo $kas['category'] ?></td>
-                                <td>Rp. <?php echo $kas['nominal'] ?></td>
+                                <td><?php echo rupiah($kas['nominal']) ?></td>
                             </tr>
                         <?php endwhile; ?>
                     <?php else: ?>

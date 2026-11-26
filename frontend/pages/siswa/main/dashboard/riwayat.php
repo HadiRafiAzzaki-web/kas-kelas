@@ -2,28 +2,8 @@
 include_once __DIR__ . '/../../../../../backend/connection.php';
 require __DIR__ . '/../../../../../backend/auth.php';
 include __DIR__ . '/../../../../../backend/auth/getUserData.php';
-
-if (!function_exists('rupiah')) {
-    function rupiah($angka) {
-        return "Rp. " . number_format((float)$angka, 0, ',', '.');
-    }
-}
-
-$namaUser = mysqli_real_escape_string($connection, $data['name'] ?? '');
-$bulanPilih = isset($_GET['bulan']) ? mysqli_real_escape_string($connection, $_GET['bulan']) : '';
-
-$sql = "SELECT * FROM kas WHERE category = 'income' AND description LIKE '%$namaUser%'";
-if ($bulanPilih !== '') {
-    $sql .= " AND MONTH(date) = '$bulanPilih'";
-}
-$sql .= " ORDER BY date ASC";
-$queryKas = mysqli_query($connection, $sql);
-
-$daftarBulan = [
-    1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
-    5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
-    9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember'
-];
+include __DIR__ . '/../../../utils/numberFormat.php';
+include __DIR__ . '/../../../../../backend/queries/siswa/riwayat_query.php';
 ?>
 
 <!DOCTYPE html>
@@ -33,11 +13,10 @@ $daftarBulan = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riwayat Kas Siswa</title>
-    <link rel="stylesheet" href="../../styles/sidebar.css?v=3">
-    <link rel="stylesheet" href="../../styles/header.css?v=3">
-    <link rel="stylesheet" href="../../styles/index.css?v=3">
+    <link rel="stylesheet" href="../../styles/sidebar.css">
+    <link rel="stylesheet" href="../../styles/header.css">
+    <link rel="stylesheet" href="../../styles/index.css">
     <link rel="stylesheet" href="../../styles/logout_modal.css">
-    <link rel="stylesheet" href="https://jsdelivr.net">
 </head>
 
 <body>

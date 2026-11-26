@@ -2,15 +2,9 @@
 include_once __DIR__ . '/../../../../../backend/connection.php';
 require __DIR__ . '/../../../../../backend/auth.php';
 include __DIR__ . '/../../../../../backend/auth/getUserData.php';
+include __DIR__ . '/../../../utils/numberFormat.php';
 
-if (!function_exists('rupiah')) {
-    function rupiah($angka) {
-        return "Rp. " . number_format((float)$angka, 0, ',', '.');
-    }
-}
-
-$namaUser = mysqli_real_escape_string($connection, $data['name'] ?? '');
-$queryKas = mysqli_query($connection, "SELECT * FROM kas WHERE category = 'income' AND description LIKE '%$namaUser%' ORDER BY date DESC");
+$queryKas = mysqli_query($connection, "SELECT * FROM kas WHERE category = 'income' AND user_id = '$idUser' ORDER BY date DESC");
 ?>
 
 <!DOCTYPE html>
@@ -20,11 +14,10 @@ $queryKas = mysqli_query($connection, "SELECT * FROM kas WHERE category = 'incom
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kas Saya</title>
-    <link rel="stylesheet" href="../../styles/sidebar.css?v=3">
-    <link rel="stylesheet" href="../../styles/header.css?v=3">
-    <link rel="stylesheet" href="../../styles/index.css?v=3">
+    <link rel="stylesheet" href="../../styles/sidebar.css">
+    <link rel="stylesheet" href="../../styles/header.css">
+    <link rel="stylesheet" href="../../styles/index.css">
     <link rel="stylesheet" href="../../styles/logout_modal.css">
-    <link rel="stylesheet" href="https://jsdelivr.net">
 </head>
 
 <body>
