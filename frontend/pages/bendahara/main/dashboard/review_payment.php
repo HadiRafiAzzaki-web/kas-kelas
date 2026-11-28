@@ -87,6 +87,7 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/review_payment_quer
                 </div>
             <?php endif; ?>
         </section>
+        <?php include __DIR__ . '/../../../components/modalLogout.php' ?>
     </main>
     <script src="../../scripts/logout_modal.js"></script>
 </body>
