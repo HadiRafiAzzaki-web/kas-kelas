@@ -1,6 +1,6 @@
 <?php
-include __DIR__ . '/../../connection.php';
 require __DIR__ . '/../../auth.php';
+include __DIR__ . '/../../connection.php';
 include __DIR__ . '/../../auth/getUserData.php';
 
 $class = $data['class_name'];
@@ -20,4 +20,4 @@ $incomeData = mysqli_fetch_assoc($queryIncome)['income'];
 $queryExpend = mysqli_query($connection, "select coalesce(sum(k.nominal), 0) as expend from kas k join users u on u.id = k.id_bendahara where u.class_name = '$class' and k.category = 'expend' and k.date >= '$monthStart' and k.date < '$nextMonth'");
 $expendData = mysqli_fetch_assoc($queryExpend)['expend'];
 
-$queryKas = mysqli_query($connection, "select k.* from kas k join users u on u.id = k.id_bendahara where u.class_name = '$class' order by k.date desc");
+$queryKas = mysqli_query($connection, "select k.* from kas k join users u on u.id = k.id_bendahara where u.class_name = '$class' order by str_to_date(k.date, '%d-%m-%y') asc limit 10");

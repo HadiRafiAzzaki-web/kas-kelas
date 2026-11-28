@@ -6,6 +6,7 @@
 
 include __DIR__ . '/../../../backend/connection.php';
 include __DIR__ . '/../../../backend/auth/getUserData.php';
+require __DIR__ . '/../../../backend/auth.php';
 
 $isIncome = ($transactionType === 'income');
 $students = [];

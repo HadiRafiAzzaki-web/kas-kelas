@@ -1,3 +1,5 @@
+<?php session_start()?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,6 +15,12 @@
         <section class="login-card">
             <div class="login-content">
                 <h1>Forgot Password?</h1>
+                <?php if (isset($_SESSION['error_forgot'])): ?>
+                    <div class="alert-error">
+                        <?php echo $_SESSION['error_forgot'] ?>
+                    </div>
+                    <?php unset($_SESSION['error_forgot']); ?>
+                <?php endif; ?>
                 <form action="/kas-kelas/backend/auth/forgot_controller.php" method="post">
                     <div class="input-group">
                         <label for="email">Email:</label>

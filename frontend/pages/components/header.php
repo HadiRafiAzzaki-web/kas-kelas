@@ -15,6 +15,7 @@ $halamanAktif = basename($_SERVER['PHP_SELF']);
         <a href="students.php" class="<?= $halamanAktif === 'students.php' ? 'active' : '' ?>">Siswa</a>
         <a href="income.php" class="<?= $halamanAktif === 'income.php' ? 'active' : '' ?>">Pemasukan</a>
         <a href="expenditure.php" class="<?= $halamanAktif === 'expenditure.php' ? 'active' : '' ?>">Pengeluaran</a>
+        <a href="confirm_payment.php" class="<?= $halamanAktif === 'confirm_payment.php' ? 'active' : '' ?>">Konfirmasi Pembayaran</a>
         <a href="report.php" class="<?= $halamanAktif === 'report.php' ? 'active' : '' ?>">Laporan</a>
     </nav>
     <?php else : ?>

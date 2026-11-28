@@ -3,5 +3,7 @@ include __DIR__ . '/../connection.php';
 
 
 $idUser = $_SESSION['id'];
-$query = mysqli_query($connection, "select * from users where id = '$idUser'");
-$data = mysqli_fetch_assoc($query);
+$stmt = mysqli_prepare($connection, 'select * from users where id = ?');
+mysqli_stmt_bind_param($stmt, 'i', $idUser);
+mysqli_stmt_execute($stmt);
+$data = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));

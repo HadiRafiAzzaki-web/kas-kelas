@@ -31,10 +31,6 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/report_query.php';
             </form>
             <div class="report-cards">
                 <div class="card">
-                    <h4>Saldo Awal</h4>
-                    <p><?php echo rupiah($startBalance) ?></p>
-                </div>
-                <div class="card">
                     <h4>Total Masuk</h4>
                     <p><?php echo rupiah($in) ?></p>
                 </div>
@@ -43,7 +39,7 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/report_query.php';
                     <p><?php echo rupiah($out) ?></p>
                 </div>
                 <div class="card">
-                    <h4>Total Saldo</h4>
+                    <h4>Saldo Sekarang</h4>
                     <p><?php echo rupiah($balance) ?></p>
                 </div>
             </div>
@@ -51,6 +47,7 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/report_query.php';
                 <thead>
                     <tr>
                         <th>Tanggal</th>
+                        <th>Nama</th>
                         <th>Keterangan</th>
                         <th>Pemasukan</th>
                         <th>Pengeluaran</th>
@@ -61,6 +58,7 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/report_query.php';
                         <?php while ($transaction = mysqli_fetch_assoc($transactions)): ?>
                             <tr>
                                 <td><?php echo date('d/m/Y', strtotime($transaction['date'])) ?></td>
+                                <td><?php echo $transaction['user_name'] ?></td>
                                 <td><?php echo $transaction['description'] ?></td>
                                 <td><?php echo $transaction['category'] === 'income' ? rupiah($transaction['nominal']) : '-' ?></td>
                                 <td><?php echo $transaction['category'] === 'expend' ? rupiah($transaction['nominal']) : '-' ?></td>

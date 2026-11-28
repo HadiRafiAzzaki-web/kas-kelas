@@ -1,12 +1,12 @@
 <?php
-include __DIR__ . '/../../connection.php';
 require __DIR__ . '/../../auth.php';
+include __DIR__ . '/../../connection.php';
 include __DIR__ . '/../../auth/getUserData.php';
 
 $class = $data['class_name'];
 $period = $_GET['period'] ?? '';
 
-$sql = "select k.* from kas k join users u on u.id = k.id_bendahara where u.class_name = '$class'";
+$sql = "select k.*, u.name as user_name from kas k join users u on u.id = k.user_id where u.class_name = '$class'";
 
 if ($period !== '') {
     $startDate = $period . '-01';

@@ -1,6 +1,6 @@
 <?php
-include_once __DIR__ . '/../../../../../backend/connection.php';
 require __DIR__ . '/../../../../../backend/auth.php';
+include_once __DIR__ . '/../../../../../backend/connection.php';
 include __DIR__ . '/../../../../../backend/auth/getUserData.php';
 include __DIR__ . '/../../../../../backend/queries/bendahara/expenditure_query.php';
 ?>
@@ -18,7 +18,6 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/expenditure_query.p
     <link rel="stylesheet" href="../../styles/logout_modal.css">
     <link rel="stylesheet" href="../../styles/modal.css">
     <link rel="stylesheet" href="../../styles/noData.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body>
@@ -49,12 +48,13 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/expenditure_query.p
                         include __DIR__ . '/../../../utils/numberFormat.php';
                         date_default_timezone_set("Asia/Jakarta");
                         while ($kasExpend = mysqli_fetch_assoc($queryExpenditure)) {
+                            $id = $kasExpend['id'];
                         ?>
                             <tr>
                                 <td><?php echo $kasExpend['date'] ?></td>
                                 <td><?php echo $kasExpend['user_name'] ?></td>
                                 <td><?php echo rupiah($kasExpend['nominal']) ?></td>
-                                <td>Detail</td>
+                                <td><a href="./detail_payment.php?id=<?php echo urlencode($id) ?>&type=expend">Detail</a></td>
                             </tr>
                         <?php
                         }

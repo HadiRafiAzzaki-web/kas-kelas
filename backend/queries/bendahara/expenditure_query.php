@@ -1,6 +1,6 @@
 <?php
-include __DIR__ . '/../../connection.php';
 require __DIR__ . '/../../auth.php';
+include __DIR__ . '/../../connection.php';
 include __DIR__ . '/../../auth/getUserData.php';
 
 $queryExpenditure = mysqli_query($connection, "select kas.*, users.name as user_name from kas left join users on kas.id_bendahara = users.id where kas.category = 'expend'");

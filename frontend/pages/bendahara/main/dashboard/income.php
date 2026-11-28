@@ -1,6 +1,6 @@
 <?php
-include_once __DIR__ . '/../../../../../backend/connection.php';
 require __DIR__ . '/../../../../../backend/auth.php';
+include_once __DIR__ . '/../../../../../backend/connection.php';
 include __DIR__ . '/../../../../../backend/auth/getUserData.php';
 include __DIR__ . '/../../../../../backend/queries/bendahara/income_query.php';
 ?>
@@ -47,12 +47,13 @@ include __DIR__ . '/../../../../../backend/queries/bendahara/income_query.php';
                         <?php
                         include __DIR__ . '/../../../utils/numberFormat.php';
                         while ($kasIncome = mysqli_fetch_assoc($queryIncome)) {
+                            $id = $kasIncome['id'];
                         ?>
                             <tr>
                                 <td><?php echo $kasIncome['date'] ?></td>
                                 <td><?php echo $kasIncome['user_name'] ?></td>
                                 <td><?php echo rupiah($kasIncome['nominal']) ?></td>
-                                <td>Detail</td>
+                                <td><a href="./detail_payment.php?id=<?php echo urlencode($id) ?>&type=income">Detail</a></td>
                             </tr>
                         <?php
                         }

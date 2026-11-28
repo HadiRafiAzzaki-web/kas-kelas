@@ -1,6 +1,6 @@
 <?php
-include_once __DIR__ . '/../../connection.php';
 require __DIR__ . '/../../auth.php';
+include_once __DIR__ . '/../../connection.php';
 include __DIR__ . '/../../auth/getUserData.php';
 
 $bulanAwal = isset($_GET['awal']) ? mysqli_real_escape_string($connection, $_GET['awal']) : '';

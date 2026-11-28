@@ -6,9 +6,13 @@ $username = $_POST['name'];
 $email = $_POST['email'];
 $password = $_POST['password'];
 
-$users = mysqli_query($connection, "select id, password, role from users where name = '$username' and email = '$email' and password = '$password'");
+$stmt = mysqli_prepare($connection, 'select id, password, role from users where name = ? and email = ?');
+mysqli_stmt_bind_param($stmt, "ss", $username, $email);
+mysqli_stmt_execute($stmt);
 
-if ($user = mysqli_fetch_array($users)) {
+$user = mysqli_fetch_array(mysqli_stmt_get_result($stmt));
+
+if ($user && password_verify($password, $user['password'])) {
     $_SESSION['id'] = $user['id'];
     switch ($user['role']) {
         case 'siswa':

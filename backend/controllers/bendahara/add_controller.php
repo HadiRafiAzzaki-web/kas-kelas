@@ -9,8 +9,10 @@ $nominal = $_POST['nominal'];
 $date = $_POST['date'];
 $description = $_POST['description'];
 
-$query = mysqli_query($connection, "insert into kas (user_id, id_bendahara, date, nominal, category, description) values ('$userId', '$idUser', '$date', '$nominal', '$category', '$description')");
-if ($category === 'income') {
+$stmt = mysqli_prepare($connection, 'insert into kas (user_id, id_bendahara, date, nominal, category, description) values (?, ?, ?, ?, ?, ?)');
+mysqli_stmt_bind_param($stmt, 'iissss', $userId, $idUser, $date, $nominal, $category, $description);
+$query = mysqli_stmt_execute($stmt);
+if ($query && $category === 'income') {
     header("Location: /kas-kelas/frontend/pages/bendahara/main/dashboard/income.php");
 } else {
     header("Location: /kas-kelas/frontend/pages/bendahara/main/dashboard/expenditure.php");

@@ -1,6 +1,6 @@
 <?php
-include_once __DIR__ . '/../../../../../backend/connection.php';
 require __DIR__ . '/../../../../../backend/auth.php';
+include_once __DIR__ . '/../../../../../backend/connection.php';
 include __DIR__ . '/../../../../../backend/auth/getUserData.php';
 include __DIR__ . '/../../../utils/numberFormat.php';
 include __DIR__ . '/../../../../../backend/queries/bendahara/dashboard_query.php';
