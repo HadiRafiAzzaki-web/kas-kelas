@@ -22,6 +22,7 @@ $halamanAktif = basename($_SERVER['PHP_SELF']);
     <nav>
         <a href="index.php" class="<?= $halamanAktif === 'index.php' ? 'active' : '' ?>">Dashboard</a>
         <a href="kas_saya.php" class="<?= $halamanAktif === 'kas_saya.php' ? 'active' : '' ?>">Kas Saya</a>
+        <a href="bayar_kas.php" class="<?= $halamanAktif === 'bayar_kas.php' ? 'active' : '' ?>">Bayar Kas</a>
         <a href="riwayat.php" class="<?= $halamanAktif === 'riwayat.php' ? 'active' : '' ?>">Riwayat</a>
         <a href="laporan.php" class="<?= $halamanAktif === 'laporan.php' ? 'active' : '' ?>">Laporan</a>
     </nav>
