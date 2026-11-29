@@ -57,14 +57,20 @@ include __DIR__ . '/../../../../../backend/queries/siswa/laporan_query.php';
             <div style="width: calc(100% - 48px); margin: 0 24px; background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(134, 25, 143, 0.06);">
                 <h4 style="margin-bottom: 16px; color: #701a75;">Grafik Pembayaran Kas</h4>
                 <div style="display: flex; align-items: flex-end; justify-content: space-between; height: 150px; padding: 10px 20px 0 20px; border-bottom: 2px solid #f5d0fe; border-left: 2px solid #f5d0fe;">
-                    <div style="text-align: center;"><div style="width: 24px; height: 80px; background: linear-gradient(180deg, #f43f5e, #f472b6); border-radius: 4px 4px 0 0;"></div><small>Jan</small></div>
-                    <div style="text-align: center;"><div style="width: 24px; height: 110px; background: linear-gradient(180deg, #f43f5e, #f472b6); border-radius: 4px 4px 0 0;"></div><small>Feb</small></div>
-                    <div style="text-align: center;"><div style="width: 24px; height: 60px; background: linear-gradient(180deg, #f43f5e, #f472b6); border-radius: 4px 4px 0 0;"></div><small>Mar</small></div>
-                    <div style="text-align: center;"><div style="width: 24px; height: 95px; background: linear-gradient(180deg, #f43f5e, #f472b6); border-radius: 4px 4px 0 0;"></div><small>Apr</small></div>
-                    <div style="text-align: center;"><div style="width: 24px; height: 100px; background: linear-gradient(180deg, #f43f5e, #f472b6); border-radius: 4px 4px 0 0;"></div><small>Mei</small></div>
-                    <div style="text-align: center;"><div style="width: 24px; height: 105px; background: linear-gradient(180deg, #f43f5e, #f472b6); border-radius: 4px 4px 0 0;"></div><small>Jun</small></div>
-                    <div style="text-align: center;"><div style="width: 24px; height: 70px; background: linear-gradient(180deg, #f43f5e, #f472b6); border-radius: 4px 4px 0 0;"></div><small>Jul</small></div>
-                    <div style="text-align: center;"><div style="width: 24px; height: 90px; background: linear-gradient(180deg, #f43f5e, #f472b6); border-radius: 4px 4px 0 0;"></div><small>Agu</small></div>
+                    <?php foreach ($bulanGrafik as $nomorBulan => $namaSingkat): 
+                        $nominal = $dataBatang[$nomorBulan];
+                        
+                        if ($nominal > 0) {
+                            $tinggiPx = (sqrt($nominal) / sqrt($nilaiMax)) * 110 + 15;
+                        } else {
+                            $tinggiPx = 6;
+                        }
+                    ?>
+                        <div style="text-align: center;" title="<?php echo rupiah($nominal); ?>">
+                            <div style="width: 24px; height: <?php echo round($tinggiPx); ?>px; background: linear-gradient(180deg, #f43f5e, #f472b6); border-radius: 4px 4px 0 0; margin: 0 auto;"></div>
+                            <small><?php echo $namaSingkat; ?></small>
+                        </div>
+                    <?php endforeach; ?>
                 </div>
             </div>
             <?php include __DIR__ . '/../../../components/modalLogout.php' ?>

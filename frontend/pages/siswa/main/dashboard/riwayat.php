@@ -51,7 +51,7 @@ include __DIR__ . '/../../../../../backend/queries/siswa/riwayat_query.php';
                                 <td>PEMASUKAN</td>
                                 <td><?php echo rupiah($kas['nominal']) ?></td>
                                 <td>LUNAS</td>
-                            </tr>
+                            </tr>  
                         <?php endwhile; ?>
                     <?php else: ?>
                         <tr>

@@ -1,6 +1,11 @@
 <?php
-$connection = mysqli_connect("localhost", "root", "root", "db_kas_kelas");
+$host       = "localhost";
+$user       = "root";
+$password   = "";
+$database   = "db_kas_kelas";
+$connection = mysqli_connect($host, $user, $password, $database);
 
 if (!$connection) {
-    die("Connection failed: " . mysqli_connect_error());
+    die("Koneksi gagal: " . mysqli_connect_error());
 }
+?>
