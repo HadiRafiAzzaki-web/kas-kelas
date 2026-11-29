@@ -20,7 +20,7 @@ if (!$payment) {
     exit('Pembayaran tidak ditemukan');
 }
 
-$proofBaseUrl = '/kas-kelas/uploads/proofs/';
+$proofBaseUrl = '/kas-kelas/frontend/assets/uploads/proofs/';
 $proofUrl = $proofBaseUrl . rawurlencode(basename($payment['proof']));
 
 $isPending = $payment['status'] === 'pending';
