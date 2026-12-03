@@ -5,6 +5,11 @@ include __DIR__ . '/../../../utils/numberFormat.php';
 include __DIR__ . '/../../../../../backend/auth/getUserData.php';
 include __DIR__ . '/../../../../../backend/queries/bendahara/detail_payment_query.php';
 
+if ($data['role'] !== 'bendahara') {
+    header("Location: /kas-kelas/frontend/pages/auth/sign_in.php");
+    exit();
+}
+
 $isIncome = $type === 'income';
 $title = $isIncome ? 'Receipt of Fund' : 'Receipts of Expend';
 $backLink = $isIncome ? './income.php' : './expenditure.php';

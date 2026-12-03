@@ -3,6 +3,11 @@ include_once __DIR__ . '/../../../../../backend/connection.php';
 require __DIR__ . '/../../../../../backend/auth.php';
 include __DIR__ . '/../../../../../backend/auth/getUserData.php';
 
+if ($data['role'] !== 'bendahara') {
+    header("Location: /kas-kelas/frontend/pages/auth/sign_in.php");
+    exit();
+}
+
 $class = $data['class_name'];
 
 $queryStudents = mysqli_query($connection, "select * from users where role = 'siswa' and class_name = '$class' order by name asc");

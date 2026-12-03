@@ -3,7 +3,7 @@ include_once __DIR__ . '/../connection.php';
 session_start();
 $username = $_POST['name'];
 $email = $_POST['email'];
-$class = $_POST['class_name'];
+$class = "XI RPL 2";
 $address = $_POST['address'];
 $password = $_POST['password'];
 $role = 'siswa';

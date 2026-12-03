@@ -4,6 +4,11 @@ require __DIR__ . '/../../../../../backend/auth.php';
 include __DIR__ . '/../../../../../backend/auth/getUserData.php';
 include __DIR__ . '/../../../utils/numberFormat.php';
 include __DIR__ . '/../../../../../backend/queries/siswa/index_query.php';
+
+if ($data['role'] !== 'siswa') {
+    header("Location: /kas-kelas/frontend/pages/auth/sign_in.php");
+    exit();
+}
 ?>
 
 <!DOCTYPE html>

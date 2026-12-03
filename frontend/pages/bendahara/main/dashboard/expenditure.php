@@ -3,6 +3,11 @@ require __DIR__ . '/../../../../../backend/auth.php';
 include_once __DIR__ . '/../../../../../backend/connection.php';
 include __DIR__ . '/../../../../../backend/auth/getUserData.php';
 include __DIR__ . '/../../../../../backend/queries/bendahara/expenditure_query.php';
+
+if ($data['role'] !== 'bendahara') {
+    header("Location: /kas-kelas/frontend/pages/auth/sign_in.php");
+    exit();
+}
 ?>
 
 <!DOCTYPE html>

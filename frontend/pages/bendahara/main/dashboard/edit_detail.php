@@ -4,6 +4,11 @@ include __DIR__ . '/../../../../../backend/connection.php';
 include __DIR__ . '/../../../utils/numberFormat.php';
 include __DIR__ . '/../../../../../backend/auth/getUserData.php';
 include __DIR__ . '/../../../../../backend/queries/bendahara/edit_detail_query.php';
+
+if ($data['role'] !== 'bendahara') {
+    header("Location: /kas-kelas/frontend/pages/auth/sign_in.php");
+    exit();
+}
 ?>
 
 <!DOCTYPE html>

@@ -4,6 +4,11 @@ require __DIR__ . '/../../../../../backend/auth.php';
 include __DIR__ . '/../../../../../backend/auth/getUserData.php';
 include __DIR__ . '/../../../utils/numberFormat.php';
 
+if ($data['role'] !== 'siswa') {
+    header("Location: /kas-kelas/frontend/pages/auth/sign_in.php");
+    exit();
+}
+
 $queryKas = mysqli_query($connection, "SELECT * FROM kas WHERE category = 'income' AND user_id = '$idUser' ORDER BY date DESC");
 ?>
 

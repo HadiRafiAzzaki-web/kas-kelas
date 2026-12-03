@@ -1,8 +1,14 @@
 <?php
 require __DIR__ . '/../../../../../backend/auth.php';
 include __DIR__ . '/../../../../../backend/connection.php';
+include __DIR__ . '/../../../../../backend/auth/getUserData.php';
 include __DIR__ . '/../../../../../backend/queries/bendahara/confirm_payment_query.php';
 include __DIR__ . '/../../../utils/numberFormat.php';
+
+if ($data['role'] !== 'bendahara') {
+    header("Location: /kas-kelas/frontend/pages/auth/sign_in.php");
+    exit();
+}
 ?>
 
 <!DOCTYPE html>

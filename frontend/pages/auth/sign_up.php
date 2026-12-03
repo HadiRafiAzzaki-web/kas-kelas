@@ -1,7 +1,7 @@
 <?php
 $classes = [
     // "X DPIB", "XI DPIB", "XII DPIB",
-    "X RPL 1", "X RPL 2", "XI RPL 1", "XI RPL 2", "XII RPL 1", "XII RPL 2",
+    // "X RPL 1", "X RPL 2", "XI RPL 1", "XI RPL 2", "XII RPL 1", "XII RPL 2",
     // "X TKJ 1", "X TKJ 2", "X TKJ 3", "X TKJ 4", "XI TKJ 1", "XI TKJ 2", "XI TKJ 3", "XI TKJ 4", "XII TKJ 1", "XII TKJ 2", "XII TKJ 3", "XII TKJ 4",
     // "X TKR 1", "X TKR 2", "X TKR 3", "X TKR 4", "XI TKR 1", "XI TKR 2", "XI TKR 3", "XI TKR 4", "XII TKR 1", "XII TKR 2", "XII TKR 3", "XI TKR 4",
     // "X TSM 1", "X TSM 2", "XI TSM 1", "XI TSM 2", "XII TSM 1", "XII TSM 2",
@@ -50,15 +50,6 @@ session_start();
                     <div class="input-group">
                         <label for="email">Email:</label>
                         <input type="email" name="email" placeholder="Enter Email" required>
-                    </div>
-                    <div class="input-group">
-                        <label for="class_name">Kelas:</label>
-                        <input type="text" id="class_name" name="class_name" list="class-list" autocomplete="off" placeholder="Cari Kelas" required>
-                        <datalist id="class-list">
-                            <?php foreach ($classes as $class): ?>
-                                <option value="<?php echo $class ?>"><?php echo $class ?></option>
-                            <?php endforeach; ?>
-                        </datalist>
                     </div>
                     <div class="input-group">
                         <label for="address">Alamat:</label>
